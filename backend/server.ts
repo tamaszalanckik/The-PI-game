@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { Server } from "socket.io";
 
 const app = express();
-const port = 3000;
+const port = 3001;
 
 const server = createServer(app);
 const io = new Server(server, {
@@ -16,8 +16,8 @@ const io = new Server(server, {
 
 io.on("connection", (socket) => {
     console.log("user connected");
-    socket.on("game", () => {
-        console.log("game");
+    socket.on("game connection", data => {
+        io.emit("broadcast", data);
     });
     
     socket.on("disconnect", () => {
@@ -26,5 +26,5 @@ io.on("connection", (socket) => {
 });
 
 server.listen(port, () => {
-    console.log(`Port nyitva a(z) ${port} porton.`);
+    console.log(`Server listens on ${port} port.`);
 });

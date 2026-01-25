@@ -4,7 +4,7 @@ import { IRender } from "./game.class.scene";
 import { Listener } from "./game.class.listener";
 import { Collider } from "./game.class.collider";
 import { Player } from "./game.class.player";
-import { Socket } from "./game.class.socket";
+import { MultiPlayer } from "./game.class.multiplayer";
 
 export class Render {
     private renderer: THREE.WebGLRenderer;
@@ -15,6 +15,7 @@ export class Render {
     private render: IRender;
     private collider!: Collider;
     private canvas: HTMLCanvasElement;
+    private socket!: MultiPlayer;
 
     constructor(canvas: HTMLCanvasElement){
         this.canvas = canvas;
@@ -31,8 +32,6 @@ export class Render {
     }
     
     async start(): Promise<Player>{
-        new Socket();
-
         const object = await this.scene.init();
 
         this.collider = new Collider(object.player);
@@ -41,7 +40,8 @@ export class Render {
         this.listener = new Listener(object.player, this.collider, this.canvas);
         this.mixer = object.player.Animation.Mixer;
 
-        return object.player
+        this.socket = new MultiPlayer(object.player);
+        return object.player;
     }
     
     setAnimate(): void{
@@ -60,6 +60,7 @@ export class Render {
         const delta = this.clock.getDelta();
         this.listener.playerMove(delta);
         this.mixer.update(delta);
+        this.socket.sync();
 
         this.renderer.render(this.render.scene, this.render.camera);
     }

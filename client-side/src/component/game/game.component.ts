@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from "@angular/core";
-
-import { ActivatedRoute, Route, RouterOutlet } from "@angular/router";
+import { RouterOutlet } from "@angular/router";
 import { Router } from "@angular/router";
 import { LoadComponent } from "../load/load.component";
 import { Render } from "./class/game.class.render";

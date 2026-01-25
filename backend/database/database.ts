@@ -1,13 +1,10 @@
 import mysql2 from "mysql2";
-import dotenv from "dotenv";
-
-dotenv.config({ path : "things.env" });
 
 const settings = {
-    host : process.env.DBHOST, 
-    user : process.env.DBUSER,
-    password : process.env.DBPASSWORD,
-    database : process.env.DB,
+    host : "localhost", 
+    user : "root",
+    password : "",
+    database : "teszt_jatek",
     port : 3306
 }
 

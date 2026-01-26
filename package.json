@@ -1,0 +1,25 @@
+{
+  "name": "pi-s-game",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start:server-side": "npm run start --prefix \"server-side\"",
+    "start:client-side": "npm run start --prefix \"client-side\"",
+    "start": "concurrently \"npm run start:server-side\" \"npm run start:client-side\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tamaszalanckik/pi-s-game.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/tamaszalanckik/pi-s-game/issues"
+  },
+  "homepage": "https://github.com/tamaszalanckik/pi-s-game#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

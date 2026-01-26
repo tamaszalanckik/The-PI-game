@@ -44,5 +44,5 @@ io.on("connection", socket => {
 });
 
 server.listen(port, () => {
-    console.log(`Server listens on ${port} port.`);
+    console.log(`Server listens on port ${port}.`);
 });

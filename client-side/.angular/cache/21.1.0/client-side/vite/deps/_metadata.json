@@ -1,61 +1,61 @@
 {
-  "hash": "e2a12775",
+  "hash": "2b35710c",
   "configHash": "cd0f1c83",
-  "lockfileHash": "b473e24c",
-  "browserHash": "1641ddf8",
+  "lockfileHash": "f26c9a31",
+  "browserHash": "90b2a6a5",
   "optimized": {
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "a0780346",
+      "fileHash": "0a0bbd55",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "9e9089e1",
+      "fileHash": "1f2cf490",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "28fb8900",
+      "fileHash": "37f26a4b",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "a4502569",
+      "fileHash": "2e1718f8",
       "needsInterop": false
     },
     "socket.io-client": {
       "src": "../../../../../../node_modules/socket.io-client/build/esm/index.js",
       "file": "socket__io-client.js",
-      "fileHash": "51905f9b",
+      "fileHash": "b7d42fda",
       "needsInterop": false
     },
     "three": {
       "src": "../../../../../../node_modules/three/build/three.module.js",
       "file": "three.js",
-      "fileHash": "b2ea0598",
+      "fileHash": "51232540",
       "needsInterop": false
     },
     "three/addons/controls/PointerLockControls.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/controls/PointerLockControls.js",
       "file": "three_addons_controls_PointerLockControls__js.js",
-      "fileHash": "983e1968",
+      "fileHash": "3552f6c7",
       "needsInterop": false
     },
     "three/examples/jsm/loaders/GLTFLoader.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/loaders/GLTFLoader.js",
       "file": "three_examples_jsm_loaders_GLTFLoader__js.js",
-      "fileHash": "f64224bb",
+      "fileHash": "2a02e3c4",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "18b75a9c",
+      "fileHash": "e5f571aa",
       "needsInterop": true
     }
   },

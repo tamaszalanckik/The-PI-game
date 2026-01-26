@@ -20,8 +20,8 @@ export class MultiPlayer {
         }
 
         this.socket.emit("game connection", playerData);
-        this.socket.on("broadcast", data => {
-            console.log(data);
+        this.socket.on("broadcast", snapshot => {
+            if(snapshot.length == 0) return;
         });
     }
 }

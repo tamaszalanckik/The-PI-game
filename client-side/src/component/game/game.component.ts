@@ -26,13 +26,13 @@ export class GameComponent implements AfterViewInit, OnDestroy{
     constructor(private router: Router){}
 
     lock(){
-        this.router.navigate(["game"]);
+        this.router.navigate([""]);
         this.menuVisible = false;
     }
 
     unlock(){
         this.menuVisible = true;
-        this.router.navigate(["game/menu"]);
+        this.router.navigate(["menu"]);
     }
 
     async ngAfterViewInit(): Promise<void>{

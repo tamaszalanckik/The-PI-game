@@ -5,7 +5,7 @@ import { BlankComponent } from "./component/game/gamemenu/blank/game.component.b
 
 export const routes: Routes = [
     { 
-        path: "game",
+        path: "",
         component: GameComponent,
         children: [
             {

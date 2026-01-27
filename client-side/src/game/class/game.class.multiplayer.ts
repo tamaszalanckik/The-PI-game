@@ -1,15 +1,15 @@
 import { io, Socket } from "socket.io-client";
 import { Player } from "./game.class.player";
-import { Enemy } from "./game.class.enemy";
+import { EnemyModel } from "./game.class.enemymodel";
 
 export class MultiPlayer {
     private socket: Socket;
     private player: Player;
-    private enemy: Enemy; 
+    private enemyModel: EnemyModel; 
 
     constructor(player: Player){
         this.player = player;
-        this.enemy = new Enemy();
+        this.enemyModel = new EnemyModel();
         this.socket = io("http://localhost:3001");
     }
 

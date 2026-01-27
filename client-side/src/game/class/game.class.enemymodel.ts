@@ -1,6 +1,6 @@
 import { Asset } from "./game.class.asset";
 
-export class Enemy extends Asset{
+export class EnemyModel extends Asset{
     constructor(){
         super("enemy");
     }

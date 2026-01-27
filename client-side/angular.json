@@ -28,7 +28,7 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "src/component/game/asset"
+                "input": "asset"
               }
             ],
             "styles": [
@@ -87,7 +87,7 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "src/component/game/asset"
+                "input": "asset"
               }
             ],
             "styles": [

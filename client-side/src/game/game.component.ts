@@ -1,15 +1,14 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 import { Router } from "@angular/router";
-import { LoadComponent } from "../load/load.component";
 import { Render } from "./class/game.class.render";
 import { Player } from "./class/game.class.player";
 
 @Component({
     selector: "app-game",
-    imports: [LoadComponent, RouterOutlet],
+    imports: [RouterOutlet],
     templateUrl: "game.component.html",
-    styleUrl:  "../../styles.scss"
+    styleUrl:  "../styles.scss"
 })
 export class GameComponent implements AfterViewInit, OnDestroy{
     @ViewChild("canvas", { static: true })
@@ -18,7 +17,6 @@ export class GameComponent implements AfterViewInit, OnDestroy{
     private render!: Render;
     private player!: Player;
 
-    public loadVisible = true;
     public menuVisible = false;
     private readonly lockEvent = this.lock.bind(this);
     private readonly unlockEvent = this.unlock.bind(this);
@@ -39,7 +37,6 @@ export class GameComponent implements AfterViewInit, OnDestroy{
         this.render = new Render(this.canvas.nativeElement);
         
         this.player = await this.render.start();
-        this.loadVisible = false;
 
         this.render.setAnimate();
 

@@ -19,8 +19,8 @@ export class MultiPlayer {
             rotation: this.player.GLTFscene.rotation
         }
 
-        this.socket.emit("game connection", playerData);
-        this.socket.on("broadcast", snapshot => {
+        this.socket.emit("server broadcast", playerData);
+        this.socket.on("user broadcast", snapshot => {
             if(snapshot.length == 0) return;
         });
     }

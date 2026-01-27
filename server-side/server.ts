@@ -21,7 +21,7 @@ io.on("connection", socket => {
     console.log("user connected " + socket.id);
     players.set(socket.id, new Player());
 
-    socket.on("game connection", data => {
+    socket.on("server broadcast", data => {
         const player = players.get(socket.id);
         if(player){
             player.positon = data.positon;
@@ -34,7 +34,7 @@ io.on("connection", socket => {
             if(socket.id != id) snapshot.push(player);
         }
         
-        io.emit("broadcast", snapshot)
+        io.emit("user broadcast", snapshot)
     });
     
     socket.on("disconnect", () => {

@@ -40,7 +40,7 @@ export class Render {
         this.listener = new Listener(object.player, this.collider, this.canvas);
         this.mixer = object.player.Animation.Mixer;
 
-        this.socket = new MultiPlayer(object.player);
+        this.socket = new MultiPlayer(object.player, this.scene);
         return object.player;
     }
     

@@ -23,18 +23,16 @@ io.on("connection", socket => {
 
     socket.on("server broadcast", data => {
         const player = players.get(socket.id);
-        if(player){
-            player.positon = data.positon;
-            player.rotation = data.rotation;
-        }
+        player?.saveData(data);
 
         const snapshot = new Array();
 
         for (const [id, player] of players){
-            if(socket.id != id) snapshot.push(player);
+            if(socket.id != id) snapshot.push({ id, data: player.Data });
         }
         
-        io.emit("user broadcast", snapshot)
+        const stringified = JSON.stringify(snapshot);
+        io.emit("user broadcast", stringified);
     });
     
     socket.on("disconnect", () => {

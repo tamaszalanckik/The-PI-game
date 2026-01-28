@@ -34,6 +34,16 @@ export class GameScene {
         this.scene.add(this.map.GLTFscene);
     }
 
+    add(model: THREE.Object3D | undefined): void{
+        if(!model) return;
+        this.scene.add(model);
+    }
+
+    remove(model: THREE.Object3D | undefined): void{
+        if(!model) return;
+        this.scene.remove(model);
+    }
+
     get Render(){
         return {
             scene: this.scene,

@@ -177,4 +177,11 @@ export class Player extends Asset {
     get Speed(){
         return this.SPEED;
     }
+
+    get Data(){
+        return JSON.stringify({
+            position: this.GLTFscene.position,
+            rotation: this.GLTFscene.rotation
+        });
+    }
 }

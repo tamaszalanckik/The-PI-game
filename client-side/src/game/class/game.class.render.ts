@@ -41,6 +41,8 @@ export class Render {
         this.mixer = object.player.Animation.Mixer;
 
         this.socket = new MultiPlayer(object.player, this.scene);
+        await this.socket.create();
+
         return object.player;
     }
     

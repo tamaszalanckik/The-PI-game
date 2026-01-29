@@ -123,8 +123,8 @@ export interface IKeys{
 }
 
 export interface IEvents{
-    jumping: Event,
-    attacking: Event
+    jumping: Event;
+    attacking: Event;
 }
 
 type Event = { timer?: number | undefined, value: boolean}

@@ -19,6 +19,10 @@ export class MultiPlayer {
         this.enemies = new Map<string, Enemy>();
         this.socket = io("http://localhost:3001");
     }
+    
+    async create(): Promise<void>{
+        await this.enemyModel.create();
+    }
 
     sync(): void{
         this.sendData();
@@ -40,10 +44,10 @@ export class MultiPlayer {
         });
     }
 
-    setEnemies(enemies: Array<EnemyData>): void{
+    setEnemies(enemies: Array<IEnemyData>): void{
         for (const enemy of enemies) {
             const id = enemy.id;
-
+            
             const parsed = JSON.parse(enemy.data);
             const position = parsed.position;
             const rotation = parsed.rotation;
@@ -57,7 +61,7 @@ export class MultiPlayer {
         }
     }
 
-    deleteEnemies(enemies: Array<EnemyData>): void{
+    deleteEnemies(enemies: Array<IEnemyData>): void{
         for (const [id, _] of this.enemies) {
             if(enemies.some(enemy => enemy.id == id)) continue;
             
@@ -67,7 +71,7 @@ export class MultiPlayer {
     }
 }
 
-interface EnemyData{
-    id: string,
-    data: string
+interface IEnemyData{
+    id: string;
+    data: string;
 }

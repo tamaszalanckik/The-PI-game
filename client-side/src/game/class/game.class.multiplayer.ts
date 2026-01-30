@@ -27,6 +27,7 @@ export class MultiPlayer {
     sync(): void{
         this.sendData();
         this.receiveData();
+        this.deleteEnemies();
     }
 
     sendData(): void{
@@ -39,8 +40,6 @@ export class MultiPlayer {
             if(!parsed || parsed.length == 0) return;
 
             this.setEnemies(parsed);
-            
-            this.deleteEnemies(parsed);
         });
     }
 
@@ -57,17 +56,15 @@ export class MultiPlayer {
                 this.scene.add(this.enemies.get(id)?.EnemyModel);
             }
 
-            this.enemies.get(id)?.DataSync(position, rotation);
+            this.enemies.get(id)?.dataSync(position, rotation);
         }
     }
 
-    deleteEnemies(enemies: Array<IEnemyData>): void{
-        for (const [id, _] of this.enemies) {
-            if(enemies.some(enemy => enemy.id == id)) continue;
-            
-            this.scene.remove(this.enemies.get(id)?.EnemyModel);
+    deleteEnemies(): void{
+        this.socket.on("delete broadcast", id => {
+            this.scene.remove(id);
             this.enemies.delete(id);
-        }
+        });
     }
 }
 

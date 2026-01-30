@@ -5,9 +5,10 @@ export class Enemy{
 
     constructor(enemyModel: THREE.Object3D){
         this.enemyModel = enemyModel;
+        this.EnemyModel.position.copy(new THREE.Vector3(0,0,0));
     }
 
-    DataSync(position: THREE.Vector3, rotation: THREE.Euler): void{
+    dataSync(position: THREE.Vector3, rotation: THREE.Euler): void{
         this.enemyModel.position.copy(position);
         this.enemyModel.rotation.copy(rotation);
     }

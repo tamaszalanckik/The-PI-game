@@ -35,7 +35,6 @@ export class GameScene {
     }
 
     add(model: THREE.Object3D | undefined): void{
-        console.log(model)
         if(!model) return;
         this.scene.add(model);
     }

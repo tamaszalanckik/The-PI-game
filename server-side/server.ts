@@ -37,6 +37,7 @@ io.on("connection", socket => {
     
     socket.on("disconnect", () => {
         console.log("user disconnected " + socket.id);
+        io.emit("delete broadcast", socket.id);
         players.delete(socket.id);
     });
 });

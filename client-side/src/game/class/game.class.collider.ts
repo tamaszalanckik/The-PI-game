@@ -33,7 +33,7 @@ export class Collider{
         }
 
         if(this.canMoveVertical({ value: -1 }) && !events.jumping.value){
-            this.player.fall();
+            this.player.verticalMove({ value: -1});
         }
         else if(keys.jump && !events.jumping.value){
             events.jumping.value = true;
@@ -51,7 +51,7 @@ export class Collider{
         }
 
         if(events.jumping.value && this.canMoveVertical({ value: 2 })){
-            this.player.jump();
+            this.player.verticalMove({ value: 1});
         }
         else if(events.jumping.value){
             events.jumping.value = false;

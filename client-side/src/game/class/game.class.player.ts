@@ -87,16 +87,10 @@ export class Player extends Asset {
         this.camera.position.z -= dz;
     }
 
-    fall(){
-        this.GLTFscene.position.y -= this.SPEED;
-
-        this.camera.position.y -= this.SPEED;
-    }
-
-    jump(){
-        this.GLTFscene.position.y += this.SPEED;
-
-        this.camera.position.y += this.SPEED;
+    verticalMove(direction: { value: number }): void{
+        this.GLTFscene.position.y += this.SPEED * direction.value;
+    
+        this.camera.position.y += this.SPEED * direction.value;
     }
 
     animate(keys: IKeys, events: IEvents, delta: number): void{

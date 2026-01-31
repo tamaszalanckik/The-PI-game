@@ -1,19 +1,18 @@
-import * as THREE from "three";
 import { io, Socket } from "socket.io-client";
-import { Player } from "./game.class.player";
 import { EnemyModel } from "./game.class.enemymodel";
 import { Enemy } from "./game.class.enemy";
 import { GameScene } from "./game.class.scene";
+import { Listener } from "./game.class.listener";
 
 export class MultiPlayer {
     private socket: Socket;
-    private player: Player;
+    private listener: Listener;
     private enemyModel: EnemyModel;
     private enemies: Map<string, Enemy>;
     private scene: GameScene;
 
-    constructor(player: Player, scene: GameScene){
-        this.player = player;
+    constructor(listener: Listener, scene: GameScene){
+        this.listener = listener;
         this.scene = scene;
         this.enemyModel = new EnemyModel();
         this.enemies = new Map<string, Enemy>();
@@ -31,7 +30,7 @@ export class MultiPlayer {
     }
 
     sendData(): void{
-        this.socket.emit("server broadcast", this.player.Data);
+        this.socket.emit("server broadcast", this.listener.PlayerData);
     }
 
     receiveData(): void{

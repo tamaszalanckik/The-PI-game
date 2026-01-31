@@ -103,6 +103,15 @@ export class Listener{
         window.removeEventListener("keyup", this.onKeyUpEvent);
         window.removeEventListener("keydown", this.onKeyDownEvent);
     }
+
+    get PlayerData(){
+        return JSON.stringify({
+            position: this.player.Position,
+            rotation: this.player.Rotation,
+            attack: this.keys.attack,
+            defend: this.keys.defend
+        });
+    }
 }
 
 export interface IOption{

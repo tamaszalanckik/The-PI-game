@@ -172,10 +172,11 @@ export class Player extends Asset {
         return this.SPEED;
     }
 
-    get Data(){
-        return JSON.stringify({
-            position: this.GLTFscene.position,
-            rotation: this.GLTFscene.rotation
-        });
+    get Position(){
+        return this.GLTFscene.position;
+    }
+
+    get Rotation(){
+        return this.GLTFscene.rotation;
     }
 }

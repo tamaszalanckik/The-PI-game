@@ -5,6 +5,8 @@ export class Player{
 
     private position!: THREE.Vector3;
     private rotation!: THREE.Euler;
+    private attack!: boolean;
+    private defend!: boolean;
 
     constructor(){
         this.healthPoint = 10;
@@ -16,9 +18,13 @@ export class Player{
         const parsed = JSON.parse(data);
         const position = parsed.position;
         const rotation = parsed.rotation;
+        const attack = parsed.attack;
+        const defend = parsed.defend;
 
         this.position.copy(position);
         this.rotation.copy(rotation);
+        this.attack = attack;
+        this.defend = defend;
     }
 
     get Data(){

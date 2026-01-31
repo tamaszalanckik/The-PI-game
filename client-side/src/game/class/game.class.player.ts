@@ -49,7 +49,7 @@ export class Player extends Asset {
         this.setCamera();
     }
 
-    getBones(): void{
+    private getBones(): void{
         this.GLTF.scene.traverse(object => {
             if(object.isObject3D && (object.name == "neck" || object.name == "head")){
                 this.headBones.push(object);
@@ -63,7 +63,7 @@ export class Player extends Asset {
         });
     }
 
-    setCamera(): void{
+    private setCamera(): void{
         this.camera.position.set(0, this.EYELEVEL, this.BODYLEVEL);
         this.GLTF.scene.add(this.control.object);
     }

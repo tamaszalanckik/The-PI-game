@@ -1,9 +1,7 @@
 import express from "express";
-
-import { Player } from "./player";
-
 import { createServer } from "node:http";
 import { Server } from "socket.io";
+import { Service } from "./service";
 
 const app = express();
 const port = 3001;
@@ -15,30 +13,23 @@ const io = new Server(server, {
     }
 });
 
-const players = new Map<string, Player>();
+const service = new Service();
 
 io.on("connection", socket => {
     console.log("user connected " + socket.id);
-    players.set(socket.id, new Player());
+    service.savePlayer(socket.id);
 
     socket.on("server broadcast", data => {
-        const player = players.get(socket.id);
-        player?.saveData(data);
+        service.savePlayerData(socket.id, data);
 
-        const snapshot = new Array();
-
-        for (const [id, player] of players){
-            if(socket.id != id) snapshot.push({ id, data: player.Data });
-        }
-        
-        const stringified = JSON.stringify(snapshot);
-        io.emit("user broadcast", stringified);
+        const snapshot = service.getSnapshot(socket.id);
+        io.emit("user broadcast", snapshot);
     });
     
     socket.on("disconnect", () => {
         console.log("user disconnected " + socket.id);
         io.emit("delete broadcast", socket.id);
-        players.delete(socket.id);
+        service.deletePlayer(socket.id);
     });
 });
 

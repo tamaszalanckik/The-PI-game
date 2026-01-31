@@ -24,25 +24,19 @@ export class MultiPlayer {
     }
 
     sync(): void{
-        this.sendData();
-        this.receiveData();
-        this.deleteEnemies();
-    }
-
-    sendData(): void{
         this.socket.emit("server broadcast", this.listener.PlayerData);
+        this.socket.on("user broadcast", snapshot => this.receiveData(snapshot));
+        this.socket.on("delete broadcast", id => this.deleteEnemies(id));
     }
 
-    receiveData(): void{
-        this.socket.on("user broadcast", snapshot => {
-            const parsed = JSON.parse(snapshot);
-            if(!parsed || parsed.length == 0) return;
+    private receiveData(snapshot: string): void{
+        const parsed = JSON.parse(snapshot);
+        if(!parsed || parsed.length == 0) return;
 
-            this.setEnemies(parsed);
-        });
+        this.setEnemies(parsed);
     }
 
-    setEnemies(enemies: Array<IEnemyData>): void{
+    private setEnemies(enemies: Array<IEnemyData>): void{
         for (const enemy of enemies) {
             const id = enemy.id;
             
@@ -59,11 +53,11 @@ export class MultiPlayer {
         }
     }
 
-    deleteEnemies(): void{
-        this.socket.on("delete broadcast", id => {
-            this.scene.remove(id);
-            this.enemies.delete(id);
-        });
+    private deleteEnemies(id: string): void{
+        const enemy = this.enemies.get(id)?.EnemyModel;
+
+        this.scene.remove(enemy);
+        this.enemies.delete(id);
     }
 }
 

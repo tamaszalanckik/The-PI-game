@@ -39,7 +39,7 @@ export class Listener{
         window.addEventListener("keydown", this.onKeyDownEvent);
     }
 
-    onClick(e: MouseEvent){
+    private onClick(e: MouseEvent){
         if(!(e.target instanceof HTMLCanvasElement) && !((e.target as HTMLElement).classList.contains("play"))) return;
 
         if(this.player.Control.isLocked) return;
@@ -47,27 +47,27 @@ export class Listener{
         this.player.Control.lock();
     }
 
-    onMouseMove(e: MouseEvent): void{
+    private onMouseMove(e: MouseEvent): void{
         if(!this.player.Control.isLocked) return;
 
         this.player.rotate(e);
     }
     
-    onMouseUp(e: MouseEvent){
+    private onMouseUp(e: MouseEvent){
         if(!this.player.Control.isLocked) return;
 
         if(e.button == 0) this.keys.attack = false;
         if(e.button == 2) this.keys.defend = false;
     }
 
-    onMouseDown(e: MouseEvent){
+    private onMouseDown(e: MouseEvent){
         if(!this.player.Control.isLocked) return;
         
         if(e.button == 0) this.keys.attack = true;
         if(e.button == 2) this.keys.defend = true;
     }
 
-    onKeyUp(e: KeyboardEvent){
+    private onKeyUp(e: KeyboardEvent){
         if(!this.player.Control.isLocked) return;
 
         if(e.code == "KeyW") this.keys.forward = false;
@@ -78,7 +78,7 @@ export class Listener{
         if(e.code == "Space") this.keys.jump = false;
     }
     
-    onKeyDown(e: KeyboardEvent){
+    private onKeyDown(e: KeyboardEvent){
         if(!this.player.Control.isLocked) return;
         
         if(e.code == "KeyW") this.keys.forward = true;

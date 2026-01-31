@@ -76,7 +76,7 @@ export class Collider{
         scene.updateMatrixWorld(true);
     }
 
-    canMove(options: IOption): boolean{
+    private canMove(options: IOption): boolean{
         const origin = new THREE.Vector3();
         this.player.GLTFscene.getWorldPosition(origin);
 
@@ -109,7 +109,7 @@ export class Collider{
         return true;
     }
 
-    canMoveVertical(direction: { value: number }): boolean{
+    private canMoveVertical(direction: { value: number }): boolean{
         const origin = new THREE.Vector3();
         this.player.GLTFscene.getWorldPosition(origin);
 

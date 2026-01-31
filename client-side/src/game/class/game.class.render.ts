@@ -50,7 +50,7 @@ export class Render {
         this.renderer.setAnimationLoop(this.animate.bind(this));
     }
 
-    resize(): void{
+    private resize(): void{
         const width = window.innerWidth;
         const height = window.innerHeight;
         this.renderer.setSize(width, height);
@@ -58,7 +58,7 @@ export class Render {
         this.render.camera.updateProjectionMatrix();
     }
 
-    animate(): void{
+    private animate(): void{
         const delta = this.clock.getDelta();
         this.listener.playerMove(delta);
         this.mixer.update(delta);

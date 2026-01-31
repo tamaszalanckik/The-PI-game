@@ -23,12 +23,12 @@ export class GameComponent implements AfterViewInit, OnDestroy{
 
     constructor(private router: Router){}
 
-    lock(){
+    private lock(){
         this.router.navigate([""]);
         this.menuVisible = false;
     }
 
-    unlock(){
+    private unlock(){
         this.menuVisible = true;
         this.router.navigate(["menu"]);
     }

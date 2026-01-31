@@ -32,13 +32,13 @@ export class Animation{
         this.currentActions = nextActions.slice();
     }
 
-    removeAnimation(nextActions: Array<THREE.AnimationAction>): void{
+    private removeAnimation(nextActions: Array<THREE.AnimationAction>): void{
         this.currentActions.forEach(action => {
             if(!nextActions.includes(action)) action.fadeOut(0.05);
         });
     }
 
-    animation(nextActions: Array<THREE.AnimationAction>): void{
+    private animation(nextActions: Array<THREE.AnimationAction>): void{
         nextActions.forEach(action => {
             if(action.isRunning()) return;
 
@@ -52,15 +52,15 @@ export class Animation{
         });
     }
 
-    sameContent(nextActions: Array<THREE.AnimationAction>): boolean{
+    private sameContent(nextActions: Array<THREE.AnimationAction>): boolean{
         return this.currentActions && this.currentActions.length == nextActions.length && this.currentActions.every((action, index) => action == nextActions[index]);
     }
 
-    getClip(animationName: string){
+    private getClip(animationName: string){
         return this.GLTF.animations.find(a => a.name == animationName)
     }
 
-    getUniversalAction(animationName: string): THREE.AnimationAction | void{
+    private getUniversalAction(animationName: string): THREE.AnimationAction | void{
         if(this.actionCache.has(animationName)){
             return this.actionCache.get(animationName);
         }
@@ -74,13 +74,13 @@ export class Animation{
         return action;
     }
 
-    getAction(animationName: string): THREE.AnimationAction | void{
+    private getAction(animationName: string): THREE.AnimationAction | void{
         const clip = this.getClip(animationName);
         if(!clip) return;
         return this.mixer.clipAction(clip);
     }
 
-    getmodifiedAction(animationName: string): THREE.AnimationAction | void{
+    private getmodifiedAction(animationName: string): THREE.AnimationAction | void{
         const clip = this.getClip(animationName);
 
         if(!clip) return;

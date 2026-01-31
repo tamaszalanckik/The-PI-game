@@ -25,7 +25,7 @@ export class GameScene {
         return { player: this.player, map: this.map };
     }
 
-    setScene(): void{
+    private setScene(): void{
         this.scene.add(this.player.GLTFscene);
         this.scene.add(this.player.Control.object);
 

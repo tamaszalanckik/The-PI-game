@@ -1,17 +1,21 @@
+import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { io, Socket } from "socket.io-client";
 import { EnemyModel } from "./game.class.enemymodel";
 import { Enemy } from "./game.class.enemy";
 import { GameScene } from "./game.class.scene";
 import { Listener } from "./game.class.listener";
+import { Player } from "./game.class.player";
 
 export class MultiPlayer {
     private socket: Socket;
+    private player: Player;
     private listener: Listener;
     private enemyModel: EnemyModel;
     private enemies: Map<string, Enemy>;
     private scene: GameScene;
 
-    constructor(listener: Listener, scene: GameScene){
+    constructor(player: Player, listener: Listener, scene: GameScene){
+        this.player = player;
         this.listener = listener;
         this.scene = scene;
         this.enemyModel = new EnemyModel();
@@ -25,8 +29,8 @@ export class MultiPlayer {
 
     sync(): void{
         this.socket.emit("server broadcast", this.listener.PlayerData);
-        this.socket.on("user broadcast", snapshot => this.receiveData(snapshot));
-        this.socket.on("delete broadcast", id => this.deleteEnemies(id));
+        this.socket.on("user broadcast", (snapshot: string) => this.receiveData(snapshot));
+        this.socket.on("delete broadcast", (id: string) => this.deleteEnemies(id));
     }
 
     private receiveData(snapshot: string): void{
@@ -43,9 +47,10 @@ export class MultiPlayer {
             const parsed = JSON.parse(enemy.data);
             const position = parsed.position;
             const rotation = parsed.rotation;
-
+            
             if(!this.enemies.get(id)){
-                this.enemies.set(id, new Enemy(this.enemyModel.GLTFscene));
+                if(this.player.Position.equals(position)) continue;
+                this.enemies.set(id, new Enemy(clone(this.enemyModel.GLTFscene)));
                 this.scene.add(this.enemies.get(id)?.EnemyModel);
             }
 
@@ -55,6 +60,7 @@ export class MultiPlayer {
 
     private deleteEnemies(id: string): void{
         const enemy = this.enemies.get(id)?.EnemyModel;
+        if(!enemy) return;
 
         this.scene.remove(enemy);
         this.enemies.delete(id);

@@ -1,61 +1,67 @@
 {
-  "hash": "2b35710c",
-  "configHash": "cd0f1c83",
-  "lockfileHash": "f26c9a31",
-  "browserHash": "90b2a6a5",
+  "hash": "17b8890c",
+  "configHash": "525c673f",
+  "lockfileHash": "3faebe6a",
+  "browserHash": "f58b0435",
   "optimized": {
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "0a0bbd55",
+      "fileHash": "83c37df4",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "1f2cf490",
+      "fileHash": "f204c800",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "37f26a4b",
+      "fileHash": "325394fe",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "2e1718f8",
+      "fileHash": "2dd00069",
       "needsInterop": false
     },
     "socket.io-client": {
       "src": "../../../../../../node_modules/socket.io-client/build/esm/index.js",
       "file": "socket__io-client.js",
-      "fileHash": "b7d42fda",
+      "fileHash": "07a60ad5",
       "needsInterop": false
     },
     "three": {
       "src": "../../../../../../node_modules/three/build/three.module.js",
       "file": "three.js",
-      "fileHash": "51232540",
+      "fileHash": "94de20ab",
       "needsInterop": false
     },
     "three/addons/controls/PointerLockControls.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/controls/PointerLockControls.js",
       "file": "three_addons_controls_PointerLockControls__js.js",
-      "fileHash": "3552f6c7",
+      "fileHash": "abf655d9",
       "needsInterop": false
     },
     "three/examples/jsm/loaders/GLTFLoader.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/loaders/GLTFLoader.js",
       "file": "three_examples_jsm_loaders_GLTFLoader__js.js",
-      "fileHash": "2a02e3c4",
+      "fileHash": "1676fc6c",
+      "needsInterop": false
+    },
+    "three/examples/jsm/utils/SkeletonUtils.js": {
+      "src": "../../../../../../node_modules/three/examples/jsm/utils/SkeletonUtils.js",
+      "file": "three_examples_jsm_utils_SkeletonUtils__js.js",
+      "fileHash": "aca7106d",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "e5f571aa",
+      "fileHash": "8f247e57",
       "needsInterop": true
     }
   },

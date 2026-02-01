@@ -1,6 +1,6 @@
 import express from "express";
 import { createServer } from "node:http";
-import { Server } from "socket.io";
+import { Server, Socket } from "socket.io";
 import { Service } from "./service";
 
 const app = express();
@@ -15,15 +15,14 @@ const io = new Server(server, {
 
 const service = new Service();
 
-io.on("connection", socket => {
+io.on("connection", (socket: Socket) => {
     console.log("user connected " + socket.id);
     service.savePlayer(socket.id);
 
-    socket.on("server broadcast", data => {
+    socket.on("server broadcast", (data: string) => {
         service.savePlayerData(socket.id, data);
 
-        const snapshot = service.getSnapshot(socket.id);
-        io.emit("user broadcast", snapshot);
+        io.emit("user broadcast", service.getSnapshot(socket.id));
     });
     
     socket.on("disconnect", () => {

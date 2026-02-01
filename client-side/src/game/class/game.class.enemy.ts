@@ -5,7 +5,6 @@ export class Enemy{
 
     constructor(enemyModel: THREE.Object3D){
         this.enemyModel = enemyModel;
-        this.EnemyModel.position.copy(new THREE.Vector3(0,0,0));
     }
 
     dataSync(position: THREE.Vector3, rotation: THREE.Euler): void{

@@ -22,10 +22,8 @@ export class Service{
         for (const [id, player] of this.players){
             if(currentId != id) snapshot.push({ id, data: player.Data });
         }
-        
-        const stringified = JSON.stringify(snapshot);
 
-        return stringified;
+        return JSON.stringify(snapshot);
     }
 
     deletePlayer(id: string): void{

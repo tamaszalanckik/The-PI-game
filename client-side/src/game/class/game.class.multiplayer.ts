@@ -49,7 +49,7 @@ export class MultiPlayer {
             const rotation = parsed.rotation;
             
             if(!this.enemies.get(id)){
-                if(this.player.Position.equals(position)) continue;
+                if(this.player.Position.equals(position) && this.player.Rotation.equals(rotation)) continue;
                 this.enemies.set(id, new Enemy(clone(this.enemyModel.GLTFscene)));
                 this.scene.add(this.enemies.get(id)?.EnemyModel);
             }

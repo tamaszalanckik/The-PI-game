@@ -22,6 +22,8 @@ io.on("connection", (socket: Socket) => {
     socket.on("server broadcast", (data: string) => {
         service.savePlayerData(socket.id, data);
 
+        service.checkAttack(socket.id);
+
         io.emit("user broadcast", service.getSnapshot(socket.id));
     });
     

@@ -105,12 +105,12 @@ export class Listener{
     }
 
     get PlayerData(){
-        return JSON.stringify({
+        return {
             position: this.player.Position,
             rotation: this.player.Rotation,
             attack: this.keys.attack,
             defend: this.keys.defend
-        });
+        }
     }
 }
 

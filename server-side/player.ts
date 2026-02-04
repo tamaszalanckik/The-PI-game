@@ -14,12 +14,11 @@ export class Player{
         this.rotation = new THREE.Euler();
     }
 
-    saveData(data: string): void{
-        const parsed = JSON.parse(data);
-        const position = parsed.position;
-        const rotation = parsed.rotation;
-        const attack = parsed.attack;
-        const defend = parsed.defend;
+    saveData(data: IData): void{
+        const position = data.position;
+        const rotation = data.rotation;
+        const attack = data.attack;
+        const defend = data.defend;
 
         this.position.copy(position);
         this.rotation.copy(rotation);
@@ -27,27 +26,11 @@ export class Player{
         this.defend = defend;
     }
 
-    distance(player: Player): number{
-        return Math.sqrt(Math.pow(player.position.x - this.position.x, 2) + Math.pow(player.position.z - this.position.z, 2));
-    }
-
-    verticalDistance(player: Player): number{
-        return Math.abs(player.position.y - this.position.y);
-    }
-
-    direction(player: Player): boolean{
-        const side = Math.sqrt(this.distance(player) / 2);
-
-        const direction = Math.atan(side) * (180 / Math.PI);
-
-        return direction == this.rotation.y;
-    }
-
     get Data(){
-        return JSON.stringify({
+        return {
             position: this.position,
             rotation: this.rotation
-        });
+        }
     }
 
     get Attack(){
@@ -58,3 +41,12 @@ export class Player{
         return this.defend;
     }
 }
+
+export interface IData{
+    position: THREE.Vector3;
+    rotation: THREE.Euler;
+    attack: boolean;
+    defend: boolean;
+}
+
+export type Data = { position: THREE.Vector3; rotation: THREE.Euler; }

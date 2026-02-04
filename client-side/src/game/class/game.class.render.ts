@@ -17,6 +17,8 @@ export class Render {
     private canvas: HTMLCanvasElement;
     private socket!: MultiPlayer;
 
+    private resizeEvent = this.resize.bind(this);
+
     constructor(canvas: HTMLCanvasElement){
         this.canvas = canvas;
         this.clock = new THREE.Clock;
@@ -28,7 +30,7 @@ export class Render {
         this.render = this.scene.Render;
         
         this.resize();
-        window.addEventListener("resize", this.resize.bind(this));
+        window.addEventListener("resize", this.resizeEvent);
     }
     
     async start(): Promise<Player>{
@@ -40,7 +42,7 @@ export class Render {
         this.listener = new Listener(object.player, this.collider, this.canvas);
         this.mixer = object.player.Animation.Mixer;
 
-        this.socket = new MultiPlayer(object.player, this.listener, this.scene);
+        this.socket = new MultiPlayer(this.listener, this.scene);
         await this.socket.create();
 
         return object.player;
@@ -62,7 +64,7 @@ export class Render {
         const delta = this.clock.getDelta();
         this.listener.playerMove(delta);
         this.mixer.update(delta);
-        this.socket.sync();
+        this.socket.sync(delta);
 
         this.renderer.render(this.render.scene, this.render.camera);
     }
@@ -70,6 +72,7 @@ export class Render {
     dispose(): void{
         this.renderer.dispose();
         this.listener.dispose();
-        window.removeEventListener("resize", this.resize.bind(this));
+        this.socket.dispose();
+        window.removeEventListener("resize", this.resizeEvent);
     }
 }

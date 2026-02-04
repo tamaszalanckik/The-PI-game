@@ -2,6 +2,7 @@ import express from "express";
 import { createServer } from "node:http";
 import { Server, Socket } from "socket.io";
 import { Service } from "./service";
+import { IData } from "./player";
 
 const app = express();
 const port = 3001;
@@ -19,12 +20,14 @@ io.on("connection", (socket: Socket) => {
     console.log("user connected " + socket.id);
     service.savePlayer(socket.id);
 
-    socket.on("server broadcast", (data: string) => {
+    socket.on("server broadcast", (data: IData) => {
         service.savePlayerData(socket.id, data);
 
         service.checkAttack(socket.id);
 
-        io.emit("user broadcast", service.getSnapshot(socket.id));
+        const snapshot = service.getSnapshot();
+
+        io.emit("user broadcast", { id: socket.id, data: snapshot});
     });
     
     socket.on("disconnect", () => {

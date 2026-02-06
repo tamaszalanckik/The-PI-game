@@ -77,7 +77,7 @@ export class MultiPlayer {
         this.enemies.delete(id);
     }
 
-    dispose(){
+    dispose(): void{
         this.socket.disconnect();
     }
 }

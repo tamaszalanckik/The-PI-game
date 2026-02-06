@@ -26,6 +26,35 @@ export class Player{
         this.defend = defend;
     }
 
+    corner(localX: number, localZ: number): THREE.Vector2{
+        const cos = Math.cos(this.rotation.y);
+        const sin = Math.sin(this.rotation.y);
+
+        const worldX = this.position.x + localX * cos - localZ * sin;
+        const worldZ = this.position.z + localX * sin + localZ * cos;
+
+        return new THREE.Vector2(worldX, worldZ);
+    }
+
+    similarHeight(player: Player, HEIGHT: number): boolean{
+        return Math.abs(player.position.y - this.position.y) <= HEIGHT;
+    }
+
+    inside(c1: THREE.Vector2, c2: THREE.Vector2, c3: THREE.Vector2, c4: THREE.Vector2): boolean{
+        const p = new THREE.Vector2(this.position.x, this.position.z);
+
+        const minX = Math.min(c1.x, c2.x, c3.x, c4.x);
+        const maxX = Math.max(c1.x, c2.x, c3.x, c4.x);
+        const minY = Math.min(c1.y, c2.y, c3.y, c4.y);
+        const maxY = Math.max(c1.y, c2.y, c3.y, c4.y);
+
+        return (p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY);
+    }
+
+    takeDamage(): void{
+        this.healthPoint -= 5;
+    }
+
     get Data(){
         return {
             position: this.position,
@@ -40,6 +69,10 @@ export class Player{
     get Defend(){
         return this.defend;
     }
+
+    get Y(){
+        return this.position.y;
+    }
 }
 
 export interface IData{
@@ -49,4 +82,4 @@ export interface IData{
     defend: boolean;
 }
 
-export type Data = { position: THREE.Vector3; rotation: THREE.Euler; }
+type MathFn = "sin" | "cos";

@@ -29,6 +29,7 @@ export class Player extends Asset {
     private readonly SPEED = 1 / 20;
 
     private yaw = 0;
+    private pitch = 0;
     private clip = ["main_idle"];
 
     constructor(canvas: HTMLCanvasElement){
@@ -70,6 +71,7 @@ export class Player extends Asset {
 
     rotate(e: MouseEvent): void{
         this.yaw -= e.movementX * this.SENSIVITY;
+        this.pitch -= e.movementY * this.SENSIVITY;
         this.GLTF.scene.rotation.y = this.yaw;
 
         this.camera.position.x = this.GLTF.scene.position.x + Math.sin(this.yaw) * this.BODYLEVEL;

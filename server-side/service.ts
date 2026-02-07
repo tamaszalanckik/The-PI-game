@@ -6,8 +6,8 @@ export class Service{
     private players: Map<string, Player>;
     
     private readonly DISTANCE = {
-        CLOSE: 0,
-        FAR: 0.5,
+        CLOSE: -0.01,
+        FAR: -0.6,
         RIGHT: 0.1,
         LEFT: -0.1
     }

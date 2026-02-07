@@ -2,14 +2,18 @@ import * as THREE from "three";
 
 export class Player{
     private healthPoint: number;
+    private canLoseHp: boolean;
 
     private position!: THREE.Vector3;
     private rotation!: THREE.Euler;
     private attack!: boolean;
     private defend!: boolean;
 
+    private PLAYERDMGCOOLDOWN = 2000;
+
     constructor(){
         this.healthPoint = 10;
+        this.canLoseHp = true;
         this.position = new THREE.Vector3();
         this.rotation = new THREE.Euler();
     }
@@ -30,7 +34,7 @@ export class Player{
         const cos = Math.cos(this.rotation.y);
         const sin = Math.sin(this.rotation.y);
 
-        const worldX = this.position.x + localX * cos - localZ * sin;
+        const worldX = this.position.x + localX * cos + localZ * sin;
         const worldZ = this.position.z + localX * sin + localZ * cos;
 
         return new THREE.Vector2(worldX, worldZ);
@@ -52,7 +56,11 @@ export class Player{
     }
 
     takeDamage(): void{
+        if(!this.canLoseHp) return;
         this.healthPoint -= 5;
+        console.log("hp");
+        this.canLoseHp = false;
+        setTimeout(() => this.canLoseHp = true, this.PLAYERDMGCOOLDOWN);
     }
 
     get Data(){
@@ -68,10 +76,6 @@ export class Player{
 
     get Defend(){
         return this.defend;
-    }
-
-    get Y(){
-        return this.position.y;
     }
 }
 

@@ -61,7 +61,7 @@ export class Player{
     takeDamage(): void{
         if(!this.canLoseHp) return;
         this.healthPoint -= 5;
-        console.log("hp");
+        
         this.canLoseHp = false;
         setTimeout(() => this.canLoseHp = true, this.PLAYERDMGCOOLDOWN);
     }

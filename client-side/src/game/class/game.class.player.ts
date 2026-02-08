@@ -46,7 +46,7 @@ export class Player extends Asset {
     override async create(): Promise<void> {
         await super.create();
         this.getBones();
-        this.animation = new Animation(this.GLTF, this.actionBones);
+        this.animation = new Animation(this.GLTF, this.GLTFscene, this.actionBones);
         this.setCamera();
     }
 
@@ -180,5 +180,9 @@ export class Player extends Asset {
 
     get Rotation(){
         return this.GLTFscene.rotation;
+    }
+
+    get Clip(){
+        return this.clip.slice();
     }
 }

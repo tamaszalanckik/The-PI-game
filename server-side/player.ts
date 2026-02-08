@@ -6,6 +6,7 @@ export class Player{
 
     private position!: THREE.Vector3;
     private rotation!: THREE.Euler;
+    private clip!: Array<string>;
     private attack!: boolean;
     private defend!: boolean;
 
@@ -21,11 +22,13 @@ export class Player{
     saveData(data: IData): void{
         const position = data.position;
         const rotation = data.rotation;
+        const clip = data.clip;
         const attack = data.attack;
         const defend = data.defend;
 
         this.position.copy(position);
         this.rotation.copy(rotation);
+        this.clip = clip;
         this.attack = attack;
         this.defend = defend;
     }
@@ -66,7 +69,8 @@ export class Player{
     get Data(){
         return {
             position: this.position,
-            rotation: this.rotation
+            rotation: this.rotation,
+            clip: this.clip
         }
     }
 
@@ -82,8 +86,7 @@ export class Player{
 export interface IData{
     position: THREE.Vector3;
     rotation: THREE.Euler;
+    clip: Array<string>;
     attack: boolean;
     defend: boolean;
 }
-
-type MathFn = "sin" | "cos";

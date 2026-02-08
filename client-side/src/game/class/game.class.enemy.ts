@@ -1,18 +1,65 @@
 import * as THREE from "three";
+import { Animation } from "./game.class.animation";
+import { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export class Enemy{
+    private GLTF: GLTF;
     private enemyModel: THREE.Object3D;
+    private headBones!: Array<THREE.Object3D>;
+    private actionBones!: Array<THREE.Object3D>;
+    private animation!: Animation;
 
-    constructor(enemyModel: THREE.Object3D){
+    private clip = ["main_idle"];
+
+    constructor(GLTF: GLTF, enemyModel: THREE.Object3D){
+        this.GLTF = GLTF;
         this.enemyModel = enemyModel;
+
+        this.headBones = new Array();
+        this.actionBones = new Array();
     }
 
-    dataSync(position: THREE.Vector3, rotation: THREE.Euler): void{
+    create(): void{
+        this.getBones();
+        this.animation = new Animation(this.GLTF, this.enemyModel, this.actionBones);
+    }
+
+    getBones(): void{
+        this.enemyModel.traverse(object => {
+            if(object.isObject3D && (object.name == "neck" || object.name == "head")){
+                this.headBones.push(object);
+            }
+
+            if(object.isObject3D && (object.name == "sword" || (object.name.includes("R") && ((object.name.includes("forearm") || object.name.includes("arm") || object.name.includes("hand") || object.name.includes("palm") || object.name.includes("f_")))))){
+                this.actionBones.push(object);
+            }
+
+            object.frustumCulled = false;
+        });
+    }
+
+    dataSync(position: THREE.Vector3, rotation: THREE.Euler, clip: Array<string>): void{
         this.enemyModel.position.copy(position);
         this.enemyModel.rotation.copy(rotation);
+        this.applyClips(clip);
+    }
+
+    private sameClip(nextClips: Array<string>){
+        return this.clip.length == nextClips.length && this.clip.every(c => nextClips.includes(c));
+    }
+
+    private applyClips(nextClips: Array<string>){
+        if(this.sameClip(nextClips)) return;
+
+        this.clip = nextClips.slice();
+        this.animation.setAnimation(this.clip);
     }
 
     get EnemyModel(){
         return this.enemyModel;
+    }
+
+    get Animation(){
+        return this.animation;
     }
 }

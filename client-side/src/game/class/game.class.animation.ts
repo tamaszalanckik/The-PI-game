@@ -8,10 +8,10 @@ export class Animation{
     private actionBones: Array<THREE.Object3D>;
     private actionCache: Map<string, THREE.AnimationAction>
 
-    constructor(GLTF: GLTF, actionBones: Array<THREE.Object3D>){
+    constructor(GLTF: GLTF, model: THREE.Object3D, actionBones: Array<THREE.Object3D>){
         this.GLTF = GLTF;
         this.actionBones = actionBones.slice();
-        this.mixer = new THREE.AnimationMixer(this.GLTF.scene);
+        this.mixer = new THREE.AnimationMixer(model);
         this.actionCache = new Map();
 
         this.setAnimation(["main_idle"]);

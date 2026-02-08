@@ -31,27 +31,27 @@ export class MultiPlayer {
         await this.enemyModel.create();
     }
 
-    sync(delta: number): void{
+    sync(delta: number, mixers: Array<THREE.AnimationMixer>): void{
         this.lastSync += delta;
-        if(this.lastSync >= this.updateTime) {
+        if(this.lastSync >= this.updateTime){
             this.lastSync = 0;
             return;
         }
 
         this.socket.emit("server broadcast", this.listener.PlayerData);
-        this.socket.on("user broadcast", (snapshot: ISnapshot) => this.receiveData(snapshot));
+        this.socket.on("user broadcast", (snapshot: ISnapshot) => this.receiveData(snapshot, mixers));
         this.socket.on("delete broadcast", (id: string) => this.deleteEnemies(id));
     }
 
-    private receiveData(snapshot: ISnapshot): void{
+    private receiveData(snapshot: ISnapshot, mixers: Array<THREE.AnimationMixer>): void{
         if(this.playerId == "") this.playerId = snapshot.id;
 
         const data = snapshot.data;
 
-        this.setEnemies(data);
+        this.setEnemies(data, mixers);
     }
 
-    private setEnemies(enemies: Array<IEnemy>): void{
+    private setEnemies(enemies: Array<IEnemy>, mixers: Array<THREE.AnimationMixer>): void{
         for (const enemy of enemies) {
             const id = enemy.id;
             if(id == this.playerId) continue;
@@ -59,13 +59,19 @@ export class MultiPlayer {
             const data = enemy.data;
             const position = data.position;
             const rotation = data.rotation;
+            const clip = data.clip;
             
             if(!this.enemies.get(id)){
-                this.enemies.set(id, new Enemy(clone(this.enemyModel.GLTFscene)));
-                this.scene.add(this.enemies.get(id)?.EnemyModel);
+                this.enemies.set(id, new Enemy(this.enemyModel.GLTFObject, clone(this.enemyModel.GLTFscene)));
+                const currentEnemy = this.enemies.get(id);
+                if(!currentEnemy) continue;
+
+                currentEnemy.create();
+                mixers.push(currentEnemy.Animation.Mixer);
+                this.scene.add(currentEnemy.EnemyModel);
             }
 
-            this.enemies.get(id)?.dataSync(position, rotation);
+            this.enemies.get(id)?.dataSync(position, rotation, clip);
         }
     }
 
@@ -92,4 +98,4 @@ interface IEnemy{
     data: Data;
 }
 
-export type Data = { position: THREE.Vector3; rotation: THREE.Euler; }
+export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; }

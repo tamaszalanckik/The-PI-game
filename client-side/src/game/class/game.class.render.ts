@@ -7,14 +7,14 @@ import { Player } from "./game.class.player";
 import { MultiPlayer } from "./game.class.multiplayer";
 
 export class Render {
+    private canvas: HTMLCanvasElement;
+    private clock: THREE.Clock;
     private renderer: THREE.WebGLRenderer;
     private scene: GameScene;
-    private listener!: Listener;
-    private mixer!: THREE.AnimationMixer;
-    private clock: THREE.Clock;
     private render: IRender;
+    private mixers: Array<THREE.AnimationMixer>;
+    private listener!: Listener;
     private collider!: Collider;
-    private canvas: HTMLCanvasElement;
     private socket!: MultiPlayer;
 
     private resizeEvent = this.resize.bind(this);
@@ -28,6 +28,8 @@ export class Render {
 
         this.scene = new GameScene(canvas);
         this.render = this.scene.Render;
+
+        this.mixers = new Array();
         
         this.resize();
         window.addEventListener("resize", this.resizeEvent);
@@ -40,7 +42,7 @@ export class Render {
         this.collider.setCollision(object.map.GLTFscene);
 
         this.listener = new Listener(object.player, this.collider, this.canvas);
-        this.mixer = object.player.Animation.Mixer;
+        this.mixers.push(object.player.Animation.Mixer);
 
         this.socket = new MultiPlayer(this.listener, this.scene);
         await this.socket.create();
@@ -63,8 +65,8 @@ export class Render {
     private animate(): void{
         const delta = this.clock.getDelta();
         this.listener.playerMove(delta);
-        this.mixer.update(delta);
-        this.socket.sync(delta);
+        this.mixers.forEach(mixer => mixer.update(delta));
+        this.socket.sync(delta, this.mixers);
 
         this.renderer.render(this.render.scene, this.render.camera);
     }

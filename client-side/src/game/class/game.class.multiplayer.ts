@@ -5,6 +5,7 @@ import { EnemyModel } from "./game.class.enemymodel";
 import { Enemy } from "./game.class.enemy";
 import { GameScene } from "./game.class.scene";
 import { Listener } from "./game.class.listener";
+import { HealthBar } from "./game.class.healtbar";
 
 export class MultiPlayer {
     private listener: Listener;
@@ -13,6 +14,8 @@ export class MultiPlayer {
     private lastSync: number;
     private enemyModel: EnemyModel;
     private enemies: Map<string, Enemy>;
+    private healthBars: Map<string, HealthBar>;
+    private playerHealthBar: HealthBar;
     private socket: Socket;
 
     private readonly updateTime = 0.1;
@@ -24,6 +27,8 @@ export class MultiPlayer {
         this.lastSync = 0;
         this.enemyModel = new EnemyModel();
         this.enemies = new Map<string, Enemy>();
+        this.healthBars = new Map<string, HealthBar>();
+        this.playerHealthBar = new HealthBar(10, null);
         this.socket = io("http://localhost:3001");
     }
     
@@ -52,27 +57,40 @@ export class MultiPlayer {
     }
 
     private setEnemies(enemies: Array<IEnemy>, mixers: Array<THREE.AnimationMixer>): void{
-        for (const enemy of enemies) {
+        for (const enemy of enemies){
             const id = enemy.id;
-            if(id == this.playerId) continue;
+            if(id == this.playerId) {
+                const healthPoint = enemy.data.healthPoint;
+                if(healthPoint != this.playerHealthBar.HealthPoint) this.playerHealthBar.update(healthPoint);
+                continue;
+            }
             
             const data = enemy.data;
             const position = data.position;
             const rotation = data.rotation;
             const clip = data.clip;
+            const attack = data.attack;
+            const healthPoint = data.healthPoint;
             
-            if(!this.enemies.get(id)){
-                this.enemies.set(id, new Enemy(this.enemyModel.GLTFObject, clone(this.enemyModel.GLTFscene)));
-                const currentEnemy = this.enemies.get(id);
-                if(!currentEnemy) continue;
+            if(!this.enemies.get(id)) this.setEnemy(id, mixers, healthPoint);
 
-                currentEnemy.create();
-                mixers.push(currentEnemy.Animation.Mixer);
-                this.scene.add(currentEnemy.EnemyModel);
-            }
+            const healtBar = this.healthBars.get(id);
+            if(healtBar && healtBar.HealthPoint != healthPoint) healtBar.update(healthPoint);
 
-            this.enemies.get(id)?.dataSync(position, rotation, clip);
+            this.enemies.get(id)?.dataSync(position, rotation, clip, attack);
         }
+    }
+
+    private setEnemy(id: string, mixers: Array<THREE.AnimationMixer>, healthPoint: number){
+        const enemy = new Enemy(this.enemyModel.GLTFObject, clone(this.enemyModel.GLTFscene));
+        this.enemies.set(id, enemy);
+        enemy.create();
+
+        mixers.push(enemy.Animation.Mixer);
+        this.scene.add(enemy.EnemyModel);
+
+        const healtBar = new HealthBar(healthPoint, enemy.EnemyModel);
+        this.healthBars.set(id, healtBar);
     }
 
     private deleteEnemies(id: string): void{
@@ -98,4 +116,4 @@ interface IEnemy{
     data: Data;
 }
 
-export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; }
+export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; attack: boolean; healthPoint: number; }

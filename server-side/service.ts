@@ -7,7 +7,7 @@ export class Service{
     
     private readonly DISTANCE = {
         CLOSE: -0.01,
-        FAR: -0.6,
+        FAR: -0.9,
         RIGHT: 0.1,
         LEFT: -0.1
     }

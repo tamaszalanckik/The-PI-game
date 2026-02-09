@@ -70,7 +70,9 @@ export class Player{
         return {
             position: this.position,
             rotation: this.rotation,
-            clip: this.clip
+            clip: this.clip,
+            attack: this.attack,
+            healthPoint: this.healthPoint
         }
     }
 

@@ -109,7 +109,7 @@ export class Listener{
             position: this.player.Position,
             rotation: this.player.Rotation,
             clip: this.player.Clip,
-            attack: this.keys.attack,
+            attack: this.events.attacking.value,
             defend: this.keys.defend
         }
     }

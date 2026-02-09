@@ -9,7 +9,10 @@ export class Enemy{
     private actionBones!: Array<THREE.Object3D>;
     private animation!: Animation;
 
+    private attacking: boolean;
     private clip = ["main_idle"];
+
+    private readonly ATTACKDURATION = 1000;
 
     constructor(GLTF: GLTF, enemyModel: THREE.Object3D){
         this.GLTF = GLTF;
@@ -17,6 +20,8 @@ export class Enemy{
 
         this.headBones = new Array();
         this.actionBones = new Array();
+
+        this.attacking = false;
     }
 
     create(): void{
@@ -38,10 +43,16 @@ export class Enemy{
         });
     }
 
-    dataSync(position: THREE.Vector3, rotation: THREE.Euler, clip: Array<string>): void{
+    dataSync(position: THREE.Vector3, rotation: THREE.Euler, clip: Array<string>, attack: boolean): void{
         this.enemyModel.position.copy(position);
         this.enemyModel.rotation.copy(rotation);
         this.applyClips(clip);
+        
+        if(attack && !this.attacking){
+            this.animation.attackAnimation("main_attack");
+            this.attacking = true;
+            setTimeout(() => this.attacking = false, this.ATTACKDURATION);
+        }
     }
 
     private sameClip(nextClips: Array<string>){

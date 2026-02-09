@@ -3,11 +3,18 @@
     overflow: hidden;
 }
 
-#crosshair, app-load, game-menu{
+#crosshair, #health-bar, game-menu{
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+}
+
+#health-bar{
+    top: 90%;
+    width: 30vw;
+    height: 2.5vh;
+    z-index: 5;
 }
 
 #crosshair{
@@ -17,7 +24,7 @@
     z-index: 5;
 }
 
-app-load, game-menu{
+game-menu{
     z-index: 10;
 }
 

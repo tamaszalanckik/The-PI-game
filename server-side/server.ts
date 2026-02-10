@@ -21,13 +21,13 @@ io.on("connection", (socket: Socket) => {
     service.savePlayer(socket.id);
 
     socket.on("server broadcast", (data: IData) => {
-        service.savePlayerData(socket.id, data);
+        if(service.playerPosition(socket.id)) socket.emit("user base position", service.basePosition());
 
+        service.savePlayerData(socket.id, data);
         service.checkAttack(socket.id);
 
         const snapshot = service.getSnapshot();
-
-        io.emit("user broadcast", { id: socket.id, data: snapshot});
+        socket.emit("user broadcast", { id: socket.id, data: snapshot });
     });
     
     socket.on("disconnect", () => {

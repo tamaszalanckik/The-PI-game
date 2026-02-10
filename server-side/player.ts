@@ -10,6 +10,8 @@ export class Player{
     private attack!: boolean;
     private defend!: boolean;
 
+    private serverPosition: boolean;
+
     private PLAYERDMGCOOLDOWN = 2000;
 
     constructor(){
@@ -17,6 +19,7 @@ export class Player{
         this.canLoseHp = true;
         this.position = new THREE.Vector3();
         this.rotation = new THREE.Euler();
+        this.serverPosition = true;
     }
 
     saveData(data: IData): void{
@@ -74,6 +77,14 @@ export class Player{
             attack: this.attack,
             healthPoint: this.healthPoint
         }
+    }
+
+    set ServerPosition(bool: boolean){
+        this.serverPosition = bool;
+    }
+
+    get ServerPosition(){
+        return this.serverPosition;
     }
 
     get Attack(){

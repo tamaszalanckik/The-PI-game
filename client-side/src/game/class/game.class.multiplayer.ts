@@ -6,10 +6,13 @@ import { Enemy } from "./game.class.enemy";
 import { GameScene } from "./game.class.scene";
 import { Listener } from "./game.class.listener";
 import { HealthBar } from "./game.class.healtbar";
+import { Player } from "./game.class.player";
 
 export class MultiPlayer {
+    private player: Player;
     private listener: Listener;
     private scene: GameScene;
+    private mixers: Array<THREE.AnimationMixer>;
     private playerId: string;
     private lastSync: number;
     private enemyModel: EnemyModel;
@@ -18,34 +21,38 @@ export class MultiPlayer {
     private playerHealthBar: HealthBar;
     private socket: Socket;
 
-    private readonly updateTime = 0.1;
+    private readonly updateTime = 0.001;
 
-    constructor(listener: Listener, scene: GameScene){
+    constructor(player: Player, listener: Listener, scene: GameScene, mixers: Array<THREE.AnimationMixer>){
+        this.player = player;
         this.listener = listener;
         this.scene = scene;
+        this.mixers = mixers;
         this.playerId = "";
         this.lastSync = 0;
         this.enemyModel = new EnemyModel();
         this.enemies = new Map<string, Enemy>();
         this.healthBars = new Map<string, HealthBar>();
-        this.playerHealthBar = new HealthBar(10, null);
+        this.playerHealthBar = new HealthBar(null);
         this.socket = io("http://localhost:3001");
     }
     
     async create(): Promise<void>{
         await this.enemyModel.create();
+
+        this.socket.on("user base position", (basePositon: THREE.Vector3) => this.player.setBasePosition(basePositon));
+
+        this.socket.on("user broadcast", (snapshot: ISnapshot) => this.receiveData(snapshot, this.mixers));
+        this.socket.on("delete broadcast", (id: string) => this.deleteEnemies(id));
     }
 
-    sync(delta: number, mixers: Array<THREE.AnimationMixer>): void{
+    sync(delta: number): void{
         this.lastSync += delta;
-        if(this.lastSync >= this.updateTime){
-            this.lastSync = 0;
-            return;
-        }
+
+        if(this.lastSync < this.updateTime) return;
+        this.lastSync = 0;
 
         this.socket.emit("server broadcast", this.listener.PlayerData);
-        this.socket.on("user broadcast", (snapshot: ISnapshot) => this.receiveData(snapshot, mixers));
-        this.socket.on("delete broadcast", (id: string) => this.deleteEnemies(id));
     }
 
     private receiveData(snapshot: ISnapshot, mixers: Array<THREE.AnimationMixer>): void{
@@ -89,7 +96,7 @@ export class MultiPlayer {
         mixers.push(enemy.Animation.Mixer);
         this.scene.add(enemy.EnemyModel);
 
-        const healtBar = new HealthBar(healthPoint, enemy.EnemyModel);
+        const healtBar = new HealthBar(enemy.EnemyModel);
         this.healthBars.set(id, healtBar);
     }
 
@@ -103,6 +110,10 @@ export class MultiPlayer {
 
     dispose(): void{
         this.socket.disconnect();
+    }
+
+    get Mixers(){
+        return this.mixers;
     }
 }
 

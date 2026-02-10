@@ -22,7 +22,6 @@ export class Player extends Asset {
         ["main_walk_right", "main_walk_left"]
     ];
 
-    private readonly BASECAMERAROTATION = new THREE.Euler(0, 0, 0);
     private readonly SENSIVITY = 0.002;
     private readonly BODYLEVEL = -0.1;
     private readonly EYELEVEL = 0.87;
@@ -36,7 +35,6 @@ export class Player extends Asset {
         super("player");
 
         this.camera = new THREE.PerspectiveCamera(90, window.innerWidth / window.innerHeight, 0.05, 200);
-        this.camera.rotation.copy(this.BASECAMERAROTATION);
         this.control = new PointerLockControls(this.camera, canvas);
 
         this.headBones = new Array();
@@ -65,7 +63,6 @@ export class Player extends Asset {
     }
 
     private setCamera(): void{
-        this.camera.position.set(0, this.EYELEVEL, this.BODYLEVEL);
         this.GLTF.scene.add(this.control.object);
     }
 
@@ -152,6 +149,12 @@ export class Player extends Asset {
 
         this.clip = nextClips.slice();
         this.animation.setAnimation(this.clip);
+    }
+
+    setBasePosition(position: THREE.Vector3){
+        this.GLTF.scene.position.copy(position);
+
+        this.camera.position.set(position.x, position.y + this.EYELEVEL, position.z + this.BODYLEVEL);
     }
 
     get Camera(){

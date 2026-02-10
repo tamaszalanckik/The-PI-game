@@ -9,8 +9,8 @@ export class HealthBar{
 
     private readonly MAXHEALTHPOINT = 10;
 
-    constructor(healthPoint: number, object: THREE.Object3D | null){
-        this.healthPoint = healthPoint;
+    constructor(object: THREE.Object3D | null){
+        this.healthPoint = this.MAXHEALTHPOINT;
         if(object){
             this.canvas = document.createElement("canvas");
             this.canvas.width = 128;
@@ -40,7 +40,7 @@ export class HealthBar{
             this.textured = false;
         }
 
-        this.update(healthPoint);
+        this.update(this.healthPoint);
     }
 
     update(healthPoint: number){

@@ -69,7 +69,7 @@ export class Service{
 
     checkAttack(currentPlayerId: string): void{
         const currentPlayer = this.players.get(currentPlayerId);
-        if(!currentPlayer || !currentPlayer.Attack) return;
+        if(!currentPlayer || !currentPlayer.TrueAttack) return;
 
         const rightCloseCorner = currentPlayer.corner(this.DISTANCE.RIGHT, this.DISTANCE.CLOSE);
         const leftCloseCorner = currentPlayer.corner(this.DISTANCE.LEFT, this.DISTANCE.CLOSE);

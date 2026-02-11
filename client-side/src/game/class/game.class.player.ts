@@ -25,11 +25,13 @@ export class Player extends Asset {
     private readonly SENSIVITY = 0.002;
     private readonly BODYLEVEL = -0.1;
     private readonly EYELEVEL = 0.87;
-    private readonly SPEED = 1 / 20;
+    private readonly SPEED = 0.05;
+    private readonly TRUEATTACKTIMER = 240;
 
     private yaw = 0;
     private pitch = 0;
     private clip = ["main_idle"];
+    private trueAttack = false;
 
     private dead: boolean;
 
@@ -124,6 +126,9 @@ export class Player extends Asset {
         this.applyClips(nextClips);
 
         if(keys.attack && !events.attacking.value){
+            this.trueAttack = true;
+            setInterval(() => this.trueAttack = false, this.TRUEATTACKTIMER);
+
             events.attacking.value = true;
             events.attacking.timer = 0;
 
@@ -205,5 +210,9 @@ export class Player extends Asset {
 
     get Dead(){
         return this.dead;
+    }
+
+    get TrueAttack(){
+        return this.trueAttack;
     }
 }

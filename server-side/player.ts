@@ -10,6 +10,8 @@ export class Player{
     private clip!: Array<string>;
     private attack!: boolean;
     private defend!: boolean;
+    private trueAttack!: boolean;
+
     private serverPosition: boolean;
     private respawning: boolean;
 
@@ -38,12 +40,14 @@ export class Player{
         const clip = data.clip;
         const attack = data.attack;
         const defend = data.defend;
+        const trueAttack = data.trueAttack;
 
         this.position.copy(position);
         this.rotation.copy(rotation);
         this.clip = clip;
         this.attack = attack;
         this.defend = defend;
+        this.trueAttack = trueAttack;
     }
 
     corner(localX: number, localZ: number): THREE.Vector2{
@@ -121,6 +125,10 @@ export class Player{
     set Respawning(bool: boolean){
         this.respawning = bool;
     }
+
+    get TrueAttack(){
+        return this.trueAttack;
+    }
 }
 
 export interface IData{
@@ -129,4 +137,5 @@ export interface IData{
     clip: Array<string>;
     attack: boolean;
     defend: boolean;
+    trueAttack: boolean;
 }

@@ -90,6 +90,8 @@ export class Listener{
     }
 
     playerMove(delta: number): void{
+        if(this.player.Dead) return;
+        
         this.collider.setMove(this.keys, this.events, delta);
         
         this.player.animate(this.keys, this.events, delta);

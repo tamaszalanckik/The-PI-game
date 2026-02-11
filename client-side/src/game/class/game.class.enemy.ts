@@ -14,6 +14,8 @@ export class Enemy{
 
     private readonly ATTACKDURATION = 1000;
 
+    private alive: boolean;
+
     constructor(GLTF: GLTF, enemyModel: THREE.Object3D){
         this.GLTF = GLTF;
         this.enemyModel = enemyModel;
@@ -22,6 +24,7 @@ export class Enemy{
         this.actionBones = new Array();
 
         this.attacking = false;
+        this.alive = true;
     }
 
     create(): void{
@@ -60,6 +63,7 @@ export class Enemy{
     }
 
     private applyClips(nextClips: Array<string>){
+        // if(!this.alive) nextClips = ["main_dead"];
         if(this.sameClip(nextClips)) return;
 
         this.clip = nextClips.slice();
@@ -72,5 +76,9 @@ export class Enemy{
 
     get Animation(){
         return this.animation;
+    }
+
+    set Alive(bool: boolean){
+        this.alive = bool;
     }
 }

@@ -21,7 +21,8 @@ export class MultiPlayer {
     private playerHealthBar: HealthBar;
     private socket: Socket;
 
-    private readonly updateTime = 0.001;
+    private readonly UPDATETIME = 0.001;
+    private readonly RESPAWNTIME = 3000;
 
     constructor(player: Player, listener: Listener, scene: GameScene, mixers: Array<THREE.AnimationMixer>){
         this.player = player;
@@ -40,6 +41,7 @@ export class MultiPlayer {
     async create(): Promise<void>{
         await this.enemyModel.create();
 
+        this.socket.on("user respawning", () => this.setRespawn());
         this.socket.on("user base position", (basePositon: THREE.Vector3) => this.player.setBasePosition(basePositon));
 
         this.socket.on("user broadcast", (snapshot: ISnapshot) => this.receiveData(snapshot, this.mixers));
@@ -49,10 +51,21 @@ export class MultiPlayer {
     sync(delta: number): void{
         this.lastSync += delta;
 
-        if(this.lastSync < this.updateTime) return;
+        if(this.lastSync < this.UPDATETIME) return;
         this.lastSync = 0;
 
         this.socket.emit("server broadcast", this.listener.PlayerData);
+    }
+
+    private setRespawn(){
+        this.player.setDead();
+        this.playerHealthBar.update(0);
+
+        console.log("asd");
+
+        setTimeout(() => {
+            this.socket.emit("respawned");
+        }, this.RESPAWNTIME);
     }
 
     private receiveData(snapshot: ISnapshot, mixers: Array<THREE.AnimationMixer>): void{
@@ -78,14 +91,23 @@ export class MultiPlayer {
             const clip = data.clip;
             const attack = data.attack;
             const healthPoint = data.healthPoint;
+            const alive = data.alive;
             
             if(!this.enemies.get(id)) this.setEnemy(id, mixers, healthPoint);
+
+            this.deadEnemy(id, alive);
 
             const healtBar = this.healthBars.get(id);
             if(healtBar && healtBar.HealthPoint != healthPoint) healtBar.update(healthPoint);
 
             this.enemies.get(id)?.dataSync(position, rotation, clip, attack);
         }
+    }
+
+    private deadEnemy(id: string, bool: boolean){
+        const enemy = this.enemies.get(id);
+        if(!enemy) return;
+        enemy.Alive = bool;
     }
 
     private setEnemy(id: string, mixers: Array<THREE.AnimationMixer>, healthPoint: number){
@@ -127,4 +149,4 @@ interface IEnemy{
     data: Data;
 }
 
-export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; attack: boolean; healthPoint: number; }
+export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; attack: boolean; healthPoint: number; alive: boolean; }

@@ -3,23 +3,33 @@ import * as THREE from "three";
 export class Player{
     private healthPoint: number;
     private canLoseHp: boolean;
+    private dead: boolean;
 
     private position!: THREE.Vector3;
     private rotation!: THREE.Euler;
     private clip!: Array<string>;
     private attack!: boolean;
     private defend!: boolean;
-
     private serverPosition: boolean;
+    private respawning: boolean;
 
     private PLAYERDMGCOOLDOWN = 2000;
 
     constructor(){
         this.healthPoint = 10;
         this.canLoseHp = true;
+        this.dead = false;
         this.position = new THREE.Vector3();
         this.rotation = new THREE.Euler();
         this.serverPosition = true;
+        this.respawning = false;
+    }
+
+    reset(): void{
+        this.healthPoint = 10;
+        this.canLoseHp = true;
+        this.serverPosition = true;
+        this.dead = false;
     }
 
     saveData(data: IData): void{
@@ -62,10 +72,14 @@ export class Player{
     }
 
     takeDamage(): void{
-        if(!this.canLoseHp) return;
+        if(!this.canLoseHp || this.dead) return;
         this.healthPoint -= 5;
         
         this.canLoseHp = false;
+        if(this.healthPoint <= 0) {
+            this.dead = true;
+            return;
+        }
         setTimeout(() => this.canLoseHp = true, this.PLAYERDMGCOOLDOWN);
     }
 
@@ -75,7 +89,8 @@ export class Player{
             rotation: this.rotation,
             clip: this.clip,
             attack: this.attack,
-            healthPoint: this.healthPoint
+            healthPoint: this.healthPoint,
+            alive: !this.dead
         }
     }
 
@@ -93,6 +108,18 @@ export class Player{
 
     get Defend(){
         return this.defend;
+    }
+
+    get Dead(){
+        return this.dead;
+    }
+
+    get Respawning(){
+        return this.respawning;
+    }
+
+    set Respawning(bool: boolean){
+        this.respawning = bool;
     }
 }
 

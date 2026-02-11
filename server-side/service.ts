@@ -1,9 +1,12 @@
 import * as THREE from "three";
 import { Player } from "./player";
 import { IData } from "./player";
+import { Base } from "./base";
 
 export class Service{
     private players: Map<string, Player>;
+
+    private base: Base;
     
     private readonly DISTANCE = {
         CLOSE: -0.01,
@@ -16,6 +19,29 @@ export class Service{
 
     constructor(){
         this.players = new Map<string, Player>();
+        this.base = new Base();
+    }
+
+    playerAlive(id: string): boolean{
+        const player = this.players.get(id);
+        if(!player) return true;
+
+        if(player.Respawning) return true;
+
+        if(player.Dead){
+            player.Respawning = true;
+            return false;
+        }
+
+        return true;
+    }
+
+    playerReset(id: string): void{
+        const player = this.players.get(id);
+        if(!player) return;
+        player.Respawning = false;
+
+        player.reset();
     }
 
     playerPosition(id: string): boolean{
@@ -29,10 +55,7 @@ export class Service{
     }
 
     basePosition(): THREE.Vector3{
-        const x = -10;
-        const y = 20;
-        const z = -40;
-        return new THREE.Vector3(x, y, z);
+        return this.base.random();
     }
 
     savePlayer(id: string): void{

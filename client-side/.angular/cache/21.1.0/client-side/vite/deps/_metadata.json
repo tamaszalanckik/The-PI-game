@@ -7,61 +7,61 @@
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "4df00641",
+      "fileHash": "0ba86af6",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "892234bc",
+      "fileHash": "cf681a9b",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "3f80ddfb",
+      "fileHash": "0ff7ecb7",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "9272d30d",
+      "fileHash": "aea5ad59",
       "needsInterop": false
     },
     "socket.io-client": {
       "src": "../../../../../../node_modules/socket.io-client/build/esm/index.js",
       "file": "socket__io-client.js",
-      "fileHash": "30b9f240",
+      "fileHash": "f876c16e",
       "needsInterop": false
     },
     "three": {
       "src": "../../../../../../node_modules/three/build/three.module.js",
       "file": "three.js",
-      "fileHash": "0b59ab69",
+      "fileHash": "c618da6d",
       "needsInterop": false
     },
     "three/addons/controls/PointerLockControls.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/controls/PointerLockControls.js",
       "file": "three_addons_controls_PointerLockControls__js.js",
-      "fileHash": "c25ce2c4",
+      "fileHash": "48b82a0c",
       "needsInterop": false
     },
     "three/examples/jsm/loaders/GLTFLoader.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/loaders/GLTFLoader.js",
       "file": "three_examples_jsm_loaders_GLTFLoader__js.js",
-      "fileHash": "232eb10d",
+      "fileHash": "ce8495bd",
       "needsInterop": false
     },
     "three/examples/jsm/utils/SkeletonUtils.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/utils/SkeletonUtils.js",
       "file": "three_examples_jsm_utils_SkeletonUtils__js.js",
-      "fileHash": "cb671ee1",
+      "fileHash": "5365de9b",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "43cc3e63",
+      "fileHash": "9d63e4d6",
       "needsInterop": true
     }
   },

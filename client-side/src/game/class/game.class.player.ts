@@ -31,6 +31,8 @@ export class Player extends Asset {
     private pitch = 0;
     private clip = ["main_idle"];
 
+    private dead: boolean;
+
     constructor(canvas: HTMLCanvasElement){
         super("player");
 
@@ -39,6 +41,8 @@ export class Player extends Asset {
 
         this.headBones = new Array();
         this.actionBones = new Array();
+
+        this.dead = false;
     }
 
     override async create(): Promise<void> {
@@ -67,6 +71,8 @@ export class Player extends Asset {
     }
 
     rotate(e: MouseEvent): void{
+        if(this.dead) return;
+
         this.yaw -= e.movementX * this.SENSIVITY;
         this.pitch -= e.movementY * this.SENSIVITY;
         this.GLTF.scene.rotation.y = this.yaw;
@@ -153,8 +159,16 @@ export class Player extends Asset {
 
     setBasePosition(position: THREE.Vector3){
         this.GLTF.scene.position.copy(position);
-
+        
         this.camera.position.set(position.x, position.y + this.EYELEVEL, position.z + this.BODYLEVEL);
+
+        this.control.pointerSpeed = 1;
+        this.dead = false;
+    }
+
+    setDead(){
+        this.dead = true;
+        this.control.pointerSpeed = 0;
     }
 
     get Camera(){
@@ -187,5 +201,9 @@ export class Player extends Asset {
 
     get Clip(){
         return this.clip.slice();
+    }
+
+    get Dead(){
+        return this.dead;
     }
 }

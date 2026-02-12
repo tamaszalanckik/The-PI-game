@@ -61,8 +61,6 @@ export class MultiPlayer {
         this.player.setDead();
         this.playerHealthBar.update(0);
 
-        console.log("asd");
-
         setTimeout(() => {
             this.socket.emit("respawned");
         }, this.RESPAWNTIME);

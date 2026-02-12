@@ -156,7 +156,7 @@ export class Player extends Asset {
     }
 
     private applyClips(nextClips: Array<string>){
-        // if(this.Dead) nextClips = ["main_dead"];
+        if(this.Dead) nextClips = ["main_dead"];
         if(this.sameClip(nextClips)) return;
 
         this.clip = nextClips.slice();

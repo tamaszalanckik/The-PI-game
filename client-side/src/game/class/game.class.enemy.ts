@@ -63,7 +63,7 @@ export class Enemy{
     }
 
     private applyClips(nextClips: Array<string>){
-        // if(!this.alive) nextClips = ["main_dead"];
+        if(!this.alive) nextClips = ["main_dead"];
         if(this.sameClip(nextClips)) return;
 
         this.clip = nextClips.slice();

@@ -11,11 +11,12 @@ export class Player{
     private attack!: boolean;
     private defend!: boolean;
     private trueAttack!: boolean;
+    private pitch: number;
 
     private serverPosition: boolean;
     private respawning: boolean;
 
-    private PLAYERDMGCOOLDOWN = 2000;
+    private PLAYERDMGCOOLDOWN = 500;
 
     constructor(){
         this.healthPoint = 10;
@@ -25,6 +26,7 @@ export class Player{
         this.rotation = new THREE.Euler();
         this.serverPosition = true;
         this.respawning = false;
+        this.pitch = 0;
     }
 
     reset(): void{
@@ -41,6 +43,7 @@ export class Player{
         const attack = data.attack;
         const defend = data.defend;
         const trueAttack = data.trueAttack;
+        const pitch = data.pitch;
 
         this.position.copy(position);
         this.rotation.copy(rotation);
@@ -48,6 +51,7 @@ export class Player{
         this.attack = attack;
         this.defend = defend;
         this.trueAttack = trueAttack;
+        this.pitch = pitch;
     }
 
     corner(localX: number, localZ: number): THREE.Vector2{
@@ -75,6 +79,19 @@ export class Player{
         return (p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY);
     }
 
+    defending(player: Player): boolean{
+        if(!this.defend) return false;
+
+        const playerValue = Math.cos(player.rotation.y);
+        const defenderValue = Math.cos(this.oppositeRad(this.rotation.y));
+
+        return Math.abs(playerValue - defenderValue) < 0.5;
+    }
+
+    private oppositeRad(rad: number): number {
+        return (rad + Math.PI) % (Math.PI * 2);
+    }
+
     takeDamage(): void{
         if(!this.canLoseHp || this.dead) return;
         this.healthPoint -= 5;
@@ -94,7 +111,8 @@ export class Player{
             clip: this.clip,
             attack: this.attack,
             healthPoint: this.healthPoint,
-            alive: !this.dead
+            alive: !this.dead,
+            pitch: this.pitch
         }
     }
 
@@ -108,10 +126,6 @@ export class Player{
 
     get Attack(){
         return this.attack;
-    }
-
-    get Defend(){
-        return this.defend;
     }
 
     get Dead(){
@@ -138,4 +152,5 @@ export interface IData{
     attack: boolean;
     defend: boolean;
     trueAttack: boolean;
+    pitch: number;
 }

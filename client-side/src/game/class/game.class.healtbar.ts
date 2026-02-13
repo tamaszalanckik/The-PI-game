@@ -43,7 +43,7 @@ export class HealthBar{
         this.update(this.healthPoint);
     }
 
-    update(healthPoint: number){
+    update(healthPoint: number): void{
         this.healthPoint = healthPoint;
         const percentage = this.HealthPoint / this.MAXHEALTHPOINT;
 

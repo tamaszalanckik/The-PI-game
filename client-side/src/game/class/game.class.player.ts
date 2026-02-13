@@ -8,7 +8,6 @@ export class Player extends Asset {
     private camera: THREE.PerspectiveCamera;
     private control: PointerLockControls;
     private animation!: Animation;
-    private headBones!: Array<THREE.Object3D>;
     private actionBones!: Array<THREE.Object3D>;
 
     private readonly DIRECTIONCLIPS = {
@@ -41,7 +40,6 @@ export class Player extends Asset {
         this.camera = new THREE.PerspectiveCamera(90, window.innerWidth / window.innerHeight, 0.05, 200);
         this.control = new PointerLockControls(this.camera, canvas);
 
-        this.headBones = new Array();
         this.actionBones = new Array();
 
         this.dead = false;
@@ -56,10 +54,6 @@ export class Player extends Asset {
 
     private getBones(): void{
         this.GLTF.scene.traverse(object => {
-            if(object.isObject3D && (object.name == "neck" || object.name == "head")){
-                this.headBones.push(object);
-            }
-
             if(object.isObject3D && (object.name == "sword" || (object.name.includes("R") && ((object.name.includes("forearm") || object.name.includes("arm") || object.name.includes("hand") || object.name.includes("palm") || object.name.includes("f_")))))){
                 this.actionBones.push(object);
             }
@@ -119,13 +113,13 @@ export class Player extends Asset {
             nextClips.push("main_idle");
         }
 
-        if(keys.defend){
+        if(keys.defend && !events.attacking.value){
             nextClips.push("main_defend");
         }
 
         this.applyClips(nextClips);
 
-        if(keys.attack && !events.attacking.value){
+        if(keys.attack && !events.attacking.value && !keys.defend){
             this.trueAttack = true;
             setInterval(() => this.trueAttack = false, this.TRUEATTACKTIMER);
 
@@ -151,19 +145,18 @@ export class Player extends Asset {
         }
     }
 
-    private sameClip(nextClips: Array<string>){
+    private sameClip(nextClips: Array<string>): boolean{
         return this.clip.length == nextClips.length && this.clip.every(c => nextClips.includes(c));
     }
 
-    private applyClips(nextClips: Array<string>){
-        if(this.Dead) nextClips = ["main_dead"];
+    private applyClips(nextClips: Array<string>): void{
         if(this.sameClip(nextClips)) return;
 
         this.clip = nextClips.slice();
         this.animation.setAnimation(this.clip);
     }
 
-    setBasePosition(position: THREE.Vector3){
+    setBasePosition(position: THREE.Vector3): void{
         this.GLTF.scene.position.copy(position);
         
         this.camera.position.set(position.x, position.y + this.EYELEVEL, position.z + this.BODYLEVEL);
@@ -172,9 +165,10 @@ export class Player extends Asset {
         this.dead = false;
     }
 
-    setDead(){
+    setDead(): void{
         this.dead = true;
         this.control.pointerSpeed = 0;
+        this.applyClips(["main_dead"]);
     }
 
     get Camera(){
@@ -215,5 +209,9 @@ export class Player extends Asset {
 
     get TrueAttack(){
         return this.trueAttack;
+    }
+
+    get Pitch(){
+        return this.pitch;
     }
 }

@@ -5,7 +5,7 @@ import { Service } from "./service";
 import { IData } from "./player";
 
 const app = express();
-const port = 3001;
+const port = 3210;
 
 const server = createServer(app);
 const io = new Server(server, {

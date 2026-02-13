@@ -14,7 +14,7 @@ export class Collider{
         this.collisionMeshes = new Array();
     }
 
-    setMove(keys: IKeys, events: IEvents, delta: number){
+    setMove(keys: IKeys, events: IEvents, delta: number): void{
         if(keys.forward && keys.run && !keys.backward && this.canMove({side: 0, direction: 1, speed: 3.14})){
             this.player.move({side: 0, direction: 1, speed: 3.14});
         }

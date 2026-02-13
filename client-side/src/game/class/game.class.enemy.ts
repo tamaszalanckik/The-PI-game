@@ -46,23 +46,29 @@ export class Enemy{
         });
     }
 
-    dataSync(position: THREE.Vector3, rotation: THREE.Euler, clip: Array<string>, attack: boolean): void{
+    dataSync(position: THREE.Vector3, rotation: THREE.Euler, clip: Array<string>, attack: boolean, pitch: number): void{
         this.enemyModel.position.copy(position);
         this.enemyModel.rotation.copy(rotation);
+
+        if(clip == undefined) return;
         this.applyClips(clip);
         
-        if(attack && !this.attacking){
+        if(attack && !this.attacking && this.alive){
             this.animation.attackAnimation("main_attack");
             this.attacking = true;
             setTimeout(() => this.attacking = false, this.ATTACKDURATION);
         }
+
+        this.headBones.forEach(bone => {
+            bone.rotation.x = pitch;
+        });
     }
 
-    private sameClip(nextClips: Array<string>){
+    private sameClip(nextClips: Array<string>): boolean{
         return this.clip.length == nextClips.length && this.clip.every(c => nextClips.includes(c));
     }
 
-    private applyClips(nextClips: Array<string>){
+    private applyClips(nextClips: Array<string>): void{
         if(!this.alive) nextClips = ["main_dead"];
         if(this.sameClip(nextClips)) return;
 

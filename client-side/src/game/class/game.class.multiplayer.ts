@@ -21,6 +21,8 @@ export class MultiPlayer {
     private playerHealthBar: HealthBar;
     private socket: Socket;
 
+    private countdown = 0;
+
     private readonly UPDATETIME = 0.001;
     private readonly RESPAWNTIME = 3000;
 
@@ -35,7 +37,7 @@ export class MultiPlayer {
         this.enemies = new Map<string, Enemy>();
         this.healthBars = new Map<string, HealthBar>();
         this.playerHealthBar = new HealthBar(null);
-        this.socket = io("http://localhost:3001");
+        this.socket = io("http://localhost:3210");
     }
     
     async create(): Promise<void>{
@@ -57,13 +59,63 @@ export class MultiPlayer {
         this.socket.emit("server broadcast", this.listener.PlayerData);
     }
 
-    private setRespawn(){
+    private setRespawn(): void{
         this.player.setDead();
         this.playerHealthBar.update(0);
+
+        this.chooseMethod();
 
         setTimeout(() => {
             this.socket.emit("respawned");
         }, this.RESPAWNTIME);
+    }
+
+    private chooseMethod(): void{
+        return Math.random() < 0.5 ? this.countdownMethodInterval() : this.countdownMethodThen();
+    }
+
+    private countdownMethodInterval(): void{
+        this.countdown = 3;
+        const interval = setInterval(() => {
+            const countdownDiv = document.getElementById("countdown");
+            if(!countdownDiv) return;
+
+            countdownDiv.innerText = String(--this.countdown);
+            if(this.countdown == 0) {
+                countdownDiv.innerText = "";
+                clearInterval(interval);
+            }
+        }, this.RESPAWNTIME / 3);
+    }
+
+    private countdownMethodThen(): void{
+        this.countdown = 3;
+
+        const delay = (ms: number) => {
+            return new Promise<void>((resolve) => {
+                setTimeout(resolve, ms);
+            });
+        };
+
+        const countdownDiv = document.getElementById("countdown");
+        if (!countdownDiv) return;
+
+        delay(this.RESPAWNTIME / 3)
+        .then(() => {
+            countdownDiv.innerText = String(--this.countdown);
+            return delay(this.RESPAWNTIME / 3);
+        })
+        .then(() => {
+            countdownDiv.innerText = String(--this.countdown);
+            return delay(this.RESPAWNTIME / 3);
+        })
+        .then(() => {
+            countdownDiv.innerText = String(--this.countdown);
+            countdownDiv.innerText = "";
+        })
+        .catch((err) => {
+            console.error("Countdown error:", err);
+        });
     }
 
     private receiveData(snapshot: ISnapshot, mixers: Array<THREE.AnimationMixer>): void{
@@ -90,6 +142,7 @@ export class MultiPlayer {
             const attack = data.attack;
             const healthPoint = data.healthPoint;
             const alive = data.alive;
+            const pitch = data.pitch;
             
             if(!this.enemies.get(id)) this.setEnemy(id, mixers, healthPoint);
 
@@ -98,17 +151,17 @@ export class MultiPlayer {
             const healtBar = this.healthBars.get(id);
             if(healtBar && healtBar.HealthPoint != healthPoint) healtBar.update(healthPoint);
 
-            this.enemies.get(id)?.dataSync(position, rotation, clip, attack);
+            this.enemies.get(id)?.dataSync(position, rotation, clip, attack, pitch);
         }
     }
 
-    private deadEnemy(id: string, bool: boolean){
+    private deadEnemy(id: string, bool: boolean): void{
         const enemy = this.enemies.get(id);
         if(!enemy) return;
         enemy.Alive = bool;
     }
 
-    private setEnemy(id: string, mixers: Array<THREE.AnimationMixer>, healthPoint: number){
+    private setEnemy(id: string, mixers: Array<THREE.AnimationMixer>, healthPoint: number): void{
         const enemy = new Enemy(this.enemyModel.GLTFObject, clone(this.enemyModel.GLTFscene));
         this.enemies.set(id, enemy);
         enemy.create();
@@ -147,4 +200,4 @@ interface IEnemy{
     data: Data;
 }
 
-export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; attack: boolean; healthPoint: number; alive: boolean; }
+export type Data = { position: THREE.Vector3; rotation: THREE.Euler; clip: Array<string>; attack: boolean; healthPoint: number; alive: boolean; pitch: number; }

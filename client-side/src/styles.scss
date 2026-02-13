@@ -3,7 +3,7 @@
     overflow: hidden;
 }
 
-#crosshair, #health-bar, game-menu{
+#crosshair, #health-bar, #countdown, game-menu{
     position: absolute;
     left: 50%;
     top: 50%;
@@ -22,6 +22,12 @@
     height: 10px;
     background-color: white;
     z-index: 5;
+}
+
+#countdown{
+    color: red;
+    font-size: 3em;
+    z-index: 6;
 }
 
 game-menu{

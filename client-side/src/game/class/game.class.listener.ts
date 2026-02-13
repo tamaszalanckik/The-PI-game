@@ -53,21 +53,21 @@ export class Listener{
         this.player.rotate(e);
     }
     
-    private onMouseUp(e: MouseEvent){
+    private onMouseUp(e: MouseEvent): void{
         if(!this.player.Control.isLocked) return;
 
         if(e.button == 0) this.keys.attack = false;
         if(e.button == 2) this.keys.defend = false;
     }
 
-    private onMouseDown(e: MouseEvent){
+    private onMouseDown(e: MouseEvent): void{
         if(!this.player.Control.isLocked) return;
         
         if(e.button == 0) this.keys.attack = true;
         if(e.button == 2) this.keys.defend = true;
     }
 
-    private onKeyUp(e: KeyboardEvent){
+    private onKeyUp(e: KeyboardEvent): void{
         if(!this.player.Control.isLocked) return;
 
         if(e.code == "KeyW") this.keys.forward = false;
@@ -78,7 +78,7 @@ export class Listener{
         if(e.code == "Space") this.keys.jump = false;
     }
     
-    private onKeyDown(e: KeyboardEvent){
+    private onKeyDown(e: KeyboardEvent): void{
         if(!this.player.Control.isLocked) return;
         
         if(e.code == "KeyW") this.keys.forward = true;
@@ -113,7 +113,8 @@ export class Listener{
             clip: this.player.Clip,
             attack: this.events.attacking.value,
             defend: this.keys.defend,
-            trueAttack: this.player.TrueAttack 
+            trueAttack: this.player.TrueAttack,
+            pitch: this.player.Pitch
         }
     }
 }

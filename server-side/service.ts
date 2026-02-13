@@ -79,7 +79,7 @@ export class Service{
         for (const [id, player] of this.players) {
             if(id == currentPlayerId) continue;
 
-            if(!player.Defend && player.similarHeight(currentPlayer, this.HEIGHT) && player.inside(rightCloseCorner, leftCloseCorner, rightFarCorner, leftFarCorner)) player.takeDamage();
+            if(player.similarHeight(currentPlayer, this.HEIGHT) && player.inside(rightCloseCorner, leftCloseCorner, rightFarCorner, leftFarCorner) && !player.defending(currentPlayer)) player.takeDamage();
         }
     }
 

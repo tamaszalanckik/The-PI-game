@@ -1,9 +1,10 @@
 *{
     margin: 0;
     overflow: hidden;
+    user-select: none;
 }
 
-#crosshair, #health-bar, #countdown, game-menu{
+#crosshair, #health-bar, #countdown, game-menu, game-options, game-funfact{
     position: absolute;
     left: 50%;
     top: 50%;
@@ -30,11 +31,11 @@
     z-index: 6;
 }
 
-game-menu{
+game-menu, game-options, game-funfact{
     z-index: 10;
 }
 
-game-menu ul{
+game-menu ul, game-options ul, game-funfact ul{
     display: flex;
     padding: 0;
     flex-direction: column;

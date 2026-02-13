@@ -39,7 +39,7 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-7C4P2R6N.js";
+} from "./chunk-SPPGTRBM.js";
 import {
   __async,
   __objRest,
@@ -2510,13 +2510,13 @@ function appendMissingHeadersDetection(url, headers, headersToInclude) {
 }
 
 export {
-  parseCookieValue,
-  XhrFactory,
   getDOM,
   setRootDomAdapter,
   DomAdapter,
   PlatformLocation,
   LOCATION_INITIALIZED,
+  parseCookieValue,
+  XhrFactory,
   HttpHeaders,
   HttpContextToken,
   HttpContext,
@@ -2557,4 +2557,4 @@ export {
   HTTP_TRANSFER_CACHE_ORIGIN_MAP,
   withHttpTransferCache
 };
-//# sourceMappingURL=chunk-7BW7MBKA.js.map
+//# sourceMappingURL=chunk-XRYU7M44.js.map

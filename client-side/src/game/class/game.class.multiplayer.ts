@@ -25,6 +25,7 @@ export class MultiPlayer {
 
     private readonly UPDATETIME = 0.001;
     private readonly RESPAWNTIME = 3000;
+    private readonly COUNTDOWNMAXVALUE = 3;
 
     constructor(player: Player, listener: Listener, scene: GameScene, mixers: Array<THREE.AnimationMixer>){
         this.player = player;
@@ -70,12 +71,20 @@ export class MultiPlayer {
         }, this.RESPAWNTIME);
     }
 
+    private setCrosshair(value: string){
+        const crosshair = document.getElementById("crosshair");
+
+        if(!crosshair) return;
+        crosshair.style.display = value;
+    }
+
     private chooseMethod(): void{
+        this.setCrosshair("none");
         return Math.random() < 0.5 ? this.countdownMethodInterval() : this.countdownMethodThen();
     }
 
     private countdownMethodInterval(): void{
-        this.countdown = 3;
+        this.countdown = this.COUNTDOWNMAXVALUE;
         const interval = setInterval(() => {
             const countdownDiv = document.getElementById("countdown");
             if(!countdownDiv) return;
@@ -83,13 +92,14 @@ export class MultiPlayer {
             countdownDiv.innerText = String(--this.countdown);
             if(this.countdown == 0) {
                 countdownDiv.innerText = "";
+                this.setCrosshair("block");
                 clearInterval(interval);
             }
-        }, this.RESPAWNTIME / 3);
+        }, this.RESPAWNTIME / this.COUNTDOWNMAXVALUE);
     }
 
     private countdownMethodThen(): void{
-        this.countdown = 3;
+        this.countdown = this.COUNTDOWNMAXVALUE;
 
         const delay = (ms: number) => {
             return new Promise<void>((resolve) => {
@@ -100,18 +110,19 @@ export class MultiPlayer {
         const countdownDiv = document.getElementById("countdown");
         if (!countdownDiv) return;
 
-        delay(this.RESPAWNTIME / 3)
+        delay(this.RESPAWNTIME / this.COUNTDOWNMAXVALUE)
         .then(() => {
             countdownDiv.innerText = String(--this.countdown);
-            return delay(this.RESPAWNTIME / 3);
+            return delay(this.RESPAWNTIME / this.COUNTDOWNMAXVALUE);
         })
         .then(() => {
             countdownDiv.innerText = String(--this.countdown);
-            return delay(this.RESPAWNTIME / 3);
+            return delay(this.RESPAWNTIME / this.COUNTDOWNMAXVALUE);
         })
         .then(() => {
             countdownDiv.innerText = String(--this.countdown);
             countdownDiv.innerText = "";
+            this.setCrosshair("block");
         })
         .catch((err) => {
             console.error("Countdown error:", err);

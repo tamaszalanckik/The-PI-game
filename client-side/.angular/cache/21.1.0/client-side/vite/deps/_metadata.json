@@ -1,79 +1,88 @@
 {
-  "hash": "cf2864cf",
-  "configHash": "dda2314a",
+  "hash": "f18b97bc",
+  "configHash": "f197bd22",
   "lockfileHash": "3faebe6a",
-  "browserHash": "a801c906",
+  "browserHash": "7a6bdb7c",
   "optimized": {
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "0ba86af6",
+      "fileHash": "3d9dcaee",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "cf681a9b",
+      "fileHash": "ec4bd672",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "0ff7ecb7",
+      "fileHash": "11cb9d70",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "aea5ad59",
+      "fileHash": "25457df6",
       "needsInterop": false
     },
     "socket.io-client": {
       "src": "../../../../../../node_modules/socket.io-client/build/esm/index.js",
       "file": "socket__io-client.js",
-      "fileHash": "f876c16e",
+      "fileHash": "4376b856",
       "needsInterop": false
     },
     "three": {
       "src": "../../../../../../node_modules/three/build/three.module.js",
       "file": "three.js",
-      "fileHash": "c618da6d",
+      "fileHash": "1c8bf9a7",
       "needsInterop": false
     },
     "three/addons/controls/PointerLockControls.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/controls/PointerLockControls.js",
       "file": "three_addons_controls_PointerLockControls__js.js",
-      "fileHash": "48b82a0c",
+      "fileHash": "fdfec947",
       "needsInterop": false
     },
     "three/examples/jsm/loaders/GLTFLoader.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/loaders/GLTFLoader.js",
       "file": "three_examples_jsm_loaders_GLTFLoader__js.js",
-      "fileHash": "ce8495bd",
+      "fileHash": "17e0b35f",
       "needsInterop": false
     },
     "three/examples/jsm/utils/SkeletonUtils.js": {
       "src": "../../../../../../node_modules/three/examples/jsm/utils/SkeletonUtils.js",
       "file": "three_examples_jsm_utils_SkeletonUtils__js.js",
-      "fileHash": "5365de9b",
+      "fileHash": "52e3e81b",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "9d63e4d6",
+      "fileHash": "9a9f3958",
       "needsInterop": true
+    },
+    "tslib": {
+      "src": "../../../../../../node_modules/tslib/tslib.es6.mjs",
+      "file": "tslib.js",
+      "fileHash": "0b116261",
+      "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-PKBZEQCA": {
-      "file": "chunk-PKBZEQCA.js"
+    "chunk-DSU5BF6S": {
+      "file": "chunk-DSU5BF6S.js"
     },
-    "chunk-7BW7MBKA": {
-      "file": "chunk-7BW7MBKA.js"
+    "chunk-XRYU7M44": {
+      "file": "chunk-XRYU7M44.js"
     },
-    "chunk-7C4P2R6N": {
-      "file": "chunk-7C4P2R6N.js"
+    "chunk-SPPGTRBM": {
+      "file": "chunk-SPPGTRBM.js"
+    },
+    "chunk-HSWANC32": {
+      "file": "chunk-HSWANC32.js"
     },
     "chunk-HI6CC43M": {
       "file": "chunk-HI6CC43M.js"

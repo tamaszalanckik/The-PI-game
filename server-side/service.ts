@@ -5,7 +5,6 @@ import { Base } from "./base";
 
 export class Service{
     private players: Map<string, Player>;
-
     private base: Base;
     
     private readonly DISTANCE = {

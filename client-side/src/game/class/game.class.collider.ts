@@ -50,7 +50,7 @@ export class Collider{
             }
         }
 
-        if(events.jumping.value && this.canMoveVertical({ value: 2 })){
+        if(events.jumping.value && this.canMoveVertical({ value: 1 })){
             this.player.verticalMove({ value: 1});
         }
         else if(events.jumping.value){
@@ -116,7 +116,7 @@ export class Collider{
         origin.y += 0.2;
 
         this.raycaster.set(origin, new THREE.Vector3(0, direction.value, 0));
-        this.raycaster.far = 0.6;
+        this.raycaster.far = 0.8;
 
         const hits = this.raycaster.intersectObjects(this.collisionMeshes, false);
 

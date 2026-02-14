@@ -80,11 +80,11 @@ export class MultiPlayer {
 
     private chooseMethod(): void{
         this.setCrosshair("none");
+        this.countdown = this.COUNTDOWNMAXVALUE;
         return Math.random() < 0.5 ? this.countdownMethodInterval() : this.countdownMethodThen();
     }
 
     private countdownMethodInterval(): void{
-        this.countdown = this.COUNTDOWNMAXVALUE;
         const interval = setInterval(() => {
             const countdownDiv = document.getElementById("countdown");
             if(!countdownDiv) return;
@@ -99,8 +99,6 @@ export class MultiPlayer {
     }
 
     private countdownMethodThen(): void{
-        this.countdown = this.COUNTDOWNMAXVALUE;
-
         const delay = (ms: number) => {
             return new Promise<void>((resolve) => {
                 setTimeout(resolve, ms);

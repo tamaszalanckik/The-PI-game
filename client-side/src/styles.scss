@@ -1,46 +1,213 @@
-*{
-    margin: 0;
-    overflow: hidden;
-    user-select: none;
+$primary-color: #C2BDB2FF;
+$secondary-color: #C9AE7EFF;
+$vice-color: #7A8F7AFF;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
 }
 
-#crosshair, #health-bar, #countdown, game-menu, game-options, game-funfact{
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+body {
+  overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(
+    circle at center,
+    darken($vice-color, 25%),
+    black 80%
+  );
 }
 
-#health-bar{
-    top: 90%;
-    width: 30vw;
-    height: 2.5vh;
-    z-index: 5;
+#crosshair,
+#health-bar,
+#countdown {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-#crosshair{
-    width: 10px;
-    height: 10px;
-    background-color: white;
-    z-index: 5;
+#crosshair {
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 2px;
+  z-index: 5;
 }
 
-#countdown{
-    color: red;
-    font-size: 3em;
-    z-index: 6;
+#health-bar {
+  top: 90%;
+  width: 30vw;
+  height: 2.5vh;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid $secondary-color;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba($secondary-color, 0.6);
+  overflow: hidden;
+  z-index: 5;
 }
 
-game-menu, game-options, game-funfact{
-    z-index: 10;
+#countdown {
+  top: 50%;
+  font-size: 3em;
+  color: white;
+  text-shadow: 0 0 20px white;
+  z-index: 6;
 }
 
-game-menu ul, game-options ul, game-funfact ul{
-    display: flex;
-    padding: 0;
-    flex-direction: column;
-    justify-content: center;
-    background-color: aquamarine;
-    text-align: center;
-    cursor: context-menu;
+game-menu,
+game-options,
+game-funfact {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.menu {
+  list-style: none;
+  padding: 60px 90px;
+  min-width: 320px;
+  text-align: center;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    160deg,
+    rgba(0, 0, 0, 0.85),
+    rgba($vice-color, 0.35)
+  );
+
+  border: 2px solid rgba($secondary-color, 0.6);
+
+  box-shadow:
+    0 0 40px rgba($secondary-color, 0.6),
+    0 0 80px rgba($secondary-color, 0.3),
+    inset 0 0 25px rgba($secondary-color, 0.2);
+
+  backdrop-filter: blur(14px);
+}
+
+.title {
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: $secondary-color;
+
+  text-shadow:
+    0 0 15px rgba($secondary-color, 1),
+    0 0 30px rgba($secondary-color, 0.6);
+
+  margin-bottom: 40px;
+  cursor: default;
+  pointer-events: none;
+}
+
+.menu li {
+  font-size: 28px;
+  margin: 25px 0;
+  color: $primary-color;
+  letter-spacing: 3px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.menu li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: $secondary-color;
+  box-shadow: 0 0 10px $secondary-color;
+  transition: width 0.3s ease;
+}
+
+.menu li:hover::after {
+  width: 100%;
+}
+
+.play {
+  font-size: 36px;
+  font-weight: bold;
+  color: $secondary-color;
+  cursor: pointer;
+
+  text-shadow:
+    0 0 15px rgba($secondary-color, 0.9),
+    0 0 30px rgba($secondary-color, 0.5);
+}
+
+.play:hover {
+  transform: translateX(15px) scale(1.05);
+}
+
+.back {
+  margin-top: 40px;
+  font-size: 24px;
+  font-weight: bold;
+  color: $secondary-color;
+  cursor: pointer;
+}
+
+.back:hover {
+  transform: translateX(-12px);
+}
+
+game-funfact li:not(.back) {
+  pointer-events: none;
+  cursor: default;
+}
+
+game-options li {
+  cursor: default;
+}
+
+game-options .slider {
+  pointer-events: auto;
+}
+
+game-options input[type="range"] {
+  width: 300px;
+  height: 10px;
+  margin-top: 20px;
+  appearance: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    $secondary-color,
+    lighten($secondary-color, 10%)
+  );
+
+  box-shadow: 0 0 15px rgba($secondary-color, 0.7);
+  outline: none;
+}
+
+game-options input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+
+  background: white;
+  border: 3px solid $secondary-color;
+
+  box-shadow:
+    0 0 15px rgba($secondary-color, 0.9),
+    0 0 30px rgba($secondary-color, 0.5);
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+game-options input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+game-options li:not(.back):not(.slider) {
+  pointer-events: none;
 }

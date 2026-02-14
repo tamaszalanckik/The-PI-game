@@ -1,10 +1,34 @@
-import { Component } from "@angular/core";
+import { Component, AfterViewInit, ElementRef } from "@angular/core";
 import { RouterModule } from "@angular/router";
+import { animate, stagger } from "animejs";
 
 @Component({
     selector: "game-menu",
+    standalone: true,
     imports: [RouterModule],
     templateUrl: "game.component.menu.html",
     styleUrl:  "../../../styles.scss"
 })
-export class GameMenuComponent{}
+export class GameMenuComponent implements AfterViewInit {
+    constructor(private el: ElementRef) {}
+
+    ngAfterViewInit(): void {
+        const menu = this.el.nativeElement.querySelector(".menu");
+        const items = this.el.nativeElement.querySelectorAll("li");
+
+        animate(menu, {
+            translateX: [-600, 0],
+            opacity: [0, 1],
+            duration: 900,
+            easing: "easeOutExpo"
+        });
+
+        animate(items, {
+            translateX: [-50, 0],
+            opacity: [0, 1],
+            delay: stagger(150),
+            duration: 800,
+            easing: "easeOutQuad"
+        });
+    }
+}

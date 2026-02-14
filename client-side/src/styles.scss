@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $primary-color: #C2BDB2FF;
 $secondary-color: #C9AE7EFF;
 $vice-color: #7A8F7AFF;
@@ -14,7 +16,7 @@ body {
   font-family: 'Orbitron', sans-serif;
   background: radial-gradient(
     circle at center,
-    darken($vice-color, 25%),
+    color.adjust($vice-color, $lightness: -25%)
     black 80%
   );
 }
@@ -180,7 +182,7 @@ game-options input[type="range"] {
   background: linear-gradient(
     90deg,
     $secondary-color,
-    lighten($secondary-color, 10%)
+    color.adjust($secondary-color, $lightness: 10%)
   );
 
   box-shadow: 0 0 15px rgba($secondary-color, 0.7);

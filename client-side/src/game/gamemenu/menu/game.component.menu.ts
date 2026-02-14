@@ -10,11 +10,11 @@ import { animate, stagger } from "animejs";
     styleUrl:  "../../../styles.scss"
 })
 export class GameMenuComponent implements AfterViewInit {
-    constructor(private el: ElementRef) {}
+    constructor(private element: ElementRef) {}
 
     ngAfterViewInit(): void {
-        const menu = this.el.nativeElement.querySelector(".menu");
-        const items = this.el.nativeElement.querySelectorAll("li");
+        const menu = this.element.nativeElement.querySelector(".menu");
+        const items = this.element.nativeElement.querySelectorAll("li");
 
         animate(menu, {
             translateX: [-600, 0],

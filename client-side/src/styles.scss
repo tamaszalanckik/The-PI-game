@@ -66,7 +66,6 @@ game-funfact {
   text-align: center;
   background-color: rgba($vice-color, 0.7);
   border: 2px solid rgba($secondary-color, 0.6);
-
   backdrop-filter: blur(14px);
 }
 
@@ -125,54 +124,7 @@ game-funfact {
   cursor: pointer;
 }
 
-.back:hover {
-  transform: translateX(-12px);
-}
-
-game-funfact li:not(.back) {
+game-funfact li:not(.back), game-options li:not(.back){
   pointer-events: none;
   cursor: default;
-}
-
-game-options li {
-  cursor: default;
-}
-
-game-options .slider {
-  pointer-events: auto;
-}
-
-game-options input[type="range"] {
-  width: 300px;
-  height: 10px;
-  margin-top: 20px;
-  appearance: none;
-
-  background: linear-gradient(
-    90deg,
-    $secondary-color,
-    color.adjust($secondary-color, $lightness: 10%)
-  );
-
-  outline: none;
-}
-
-game-options input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-
-  background: white;
-  border: 3px solid $secondary-color;
-
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-game-options input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.25);
-}
-
-game-options li:not(.back):not(.slider) {
-  pointer-events: none;
 }

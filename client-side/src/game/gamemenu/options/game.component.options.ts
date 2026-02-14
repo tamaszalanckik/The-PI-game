@@ -9,11 +9,10 @@ import { animate } from "animejs";
   styleUrl:  "../../../styles.scss"
 })
 export class OptionsComponent implements AfterViewInit {
-
-  constructor(private el: ElementRef) {}
+  constructor(private element: ElementRef) {}
 
   ngAfterViewInit(): void {
-    const menu = this.el.nativeElement.querySelector("ul");
+    const menu = this.element.nativeElement.querySelector("ul");
 
     animate(menu, {
       translateY: ['100vh', 0],

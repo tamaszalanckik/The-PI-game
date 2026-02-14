@@ -82,14 +82,13 @@ export class Player{
     defending(player: Player): boolean{
         if(!this.defend) return false;
 
-        const playerValue = Math.cos(player.rotation.y);
-        const defenderValue = Math.cos(this.oppositeRad(this.rotation.y));
+        const angleDiff = this.normalizeAngle(player.rotation.y - this.rotation.y);
 
-        return Math.abs(playerValue - defenderValue) < 0.5;
+        return Math.abs(Math.abs(angleDiff) - Math.PI) < 0.5;
     }
 
-    private oppositeRad(rad: number): number {
-        return (rad + Math.PI) % (Math.PI * 2);
+    private normalizeAngle(angle: number): number{
+        return Math.atan2(Math.sin(angle), Math.cos(angle));
     }
 
     takeDamage(): void{

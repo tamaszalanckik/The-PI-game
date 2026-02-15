@@ -7,7 +7,10 @@ export class HealthBar{
     private texture!: THREE.CanvasTexture;
     private textured!: boolean;
 
+    private firstRun: boolean = true;
+
     private readonly MAXHEALTHPOINT = 10;
+    private readonly PLAYERDMGCOOLDOWN = 500;
 
     constructor(object: THREE.Object3D | null){
         this.healthPoint = this.MAXHEALTHPOINT;
@@ -55,7 +58,33 @@ export class HealthBar{
         this.ctx.fillStyle = "#00FF00";
         this.ctx.fillRect(0, 0, this.canvas.width * percentage, this.canvas.height);
 
-        if(this.textured) this.texture.needsUpdate = true;
+        if(this.textured) {
+            this.texture.needsUpdate = true;
+            return;
+        }
+
+        if(this.firstRun) {
+            this.firstRun = false;
+            return;
+        }
+
+        if(percentage == 0){
+            this.firstRun = true;
+        }
+
+        const name = percentage == 0 ? "dead" : "damaged";
+        this.setFeeling(name);
+    }
+
+    private setFeeling(name: string): void{
+        const feelingDiv = document.getElementById(name);
+        if(!feelingDiv) return;
+
+        feelingDiv.classList.add("visible");
+
+        setTimeout(() => {
+            feelingDiv.classList.remove("visible");
+        }, this.PLAYERDMGCOOLDOWN);
     }
 
     get HealthPoint(){

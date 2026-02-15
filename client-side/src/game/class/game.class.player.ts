@@ -26,6 +26,7 @@ export class Player extends Asset {
     private readonly EYELEVEL = 0.87;
     private readonly SPEED = 0.05;
     private readonly TRUEATTACKTIMER = 240;
+    private readonly VERTICALSPEED = 1.3;
 
     private yaw = 0;
     private pitch = 0;
@@ -89,9 +90,9 @@ export class Player extends Asset {
     }
 
     verticalMove(direction: { value: number }): void{
-        this.GLTFscene.position.y += this.SPEED * direction.value;
+        this.GLTFscene.position.y += this.SPEED * direction.value * this.VERTICALSPEED;
     
-        this.camera.position.y += this.SPEED * direction.value;
+        this.camera.position.y += this.SPEED * direction.value * this.VERTICALSPEED;
     }
 
     animate(keys: IKeys, events: IEvents, delta: number): void{

@@ -16,7 +16,7 @@ export class Player{
     private serverPosition: boolean;
     private respawning: boolean;
 
-    private PLAYERDMGCOOLDOWN = 500;
+    private readonly PLAYERDMGCOOLDOWN = 500;
 
     constructor(){
         this.healthPoint = 10;

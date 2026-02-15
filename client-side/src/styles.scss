@@ -128,3 +128,33 @@ game-funfact li:not(.back), game-options li:not(.back){
   pointer-events: none;
   cursor: default;
 }
+
+#damaged, #dead{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 8;
+  display: none;
+}
+
+#damaged{
+  background: radial-gradient(
+  circle at center,
+    rgba(red, 0) 70%,
+    rgba(red, 0.8) 100%
+  );
+}
+
+#dead{
+  background: radial-gradient(
+  circle at center,
+    rgba(black, 0) 70%,
+    rgba(black, 0.8) 100%
+  );
+}
+
+#damaged.visible, #dead.visible{
+  display: block;
+}

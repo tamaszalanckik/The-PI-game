@@ -80,13 +80,9 @@ export class Player extends Asset {
 
     
     move(vector: THREE.Vector3): void{
-        this.GLTF.scene.position.x -= vector.x;
-        this.GLTF.scene.position.y -= vector.y;
-        this.GLTF.scene.position.z -= vector.z;
+        this.GLTF.scene.position.sub(vector);
         
-        this.camera.position.x -= vector.x;
-        this.camera.position.y -= vector.y;
-        this.camera.position.z -= vector.z;
+        this.camera.position.sub(vector);
     }
 
     getMove(options: IOption): THREE.Vector3{

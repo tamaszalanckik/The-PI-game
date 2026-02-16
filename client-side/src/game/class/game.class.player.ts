@@ -78,21 +78,26 @@ export class Player extends Asset {
         this.camera.position.z = this.GLTF.scene.position.z + Math.cos(this.yaw) * this.BODYLEVEL;
     }
 
-    move(options: IOption): void{
+    
+    move(vector: THREE.Vector3): void{
+        this.GLTF.scene.position.x -= vector.x;
+        this.GLTF.scene.position.y -= vector.y;
+        this.GLTF.scene.position.z -= vector.z;
+        
+        this.camera.position.x -= vector.x;
+        this.camera.position.y -= vector.y;
+        this.camera.position.z -= vector.z;
+    }
+
+    getMove(options: IOption): THREE.Vector3{
         const dx = Math.sin(this.yaw + options.side) * this.SPEED * options.direction * options.speed;
         const dz = Math.cos(this.yaw + options.side) * this.SPEED * options.direction * options.speed;
 
-        this.GLTF.scene.position.x -= dx;
-        this.GLTF.scene.position.z -= dz;
-
-        this.camera.position.x -= dx;
-        this.camera.position.z -= dz;
+        return new THREE.Vector3(dx, 0, dz);
     }
 
-    verticalMove(direction: { value: number }): void{
-        this.GLTFscene.position.y += this.SPEED * direction.value * this.VERTICALSPEED;
-    
-        this.camera.position.y += this.SPEED * direction.value * this.VERTICALSPEED;
+    getVerticalMove(direction: { value: number }): THREE.Vector3{
+        return new THREE.Vector3(0, this.SPEED * direction.value * this.VERTICALSPEED, 0);
     }
 
     animate(keys: IKeys, events: IEvents, delta: number): void{

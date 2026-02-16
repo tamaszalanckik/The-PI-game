@@ -15,25 +15,19 @@ export class Collider{
     }
 
     setMove(keys: IKeys, events: IEvents, delta: number): void{
-        if(keys.forward && keys.run && !keys.backward && this.canMove({side: 0, direction: 1, speed: 3.14})){
-            this.player.move({side: 0, direction: 1, speed: 3.14});
-        }
-        else if(keys.forward && !keys.backward && this.canMove({side: 0, direction: 1, speed: 1})){
-            this.player.move({side: 0, direction: 1, speed: 1});
-        }
+        const vector = new THREE.Vector3();
 
-        if(keys.backward && !keys.forward && this.canMove({side: 0, direction: 1, speed: 1})){
-            this.player.move({side: 0, direction: -1, speed: 1});
-        }
-        if(keys.left && !keys.right && this.canMove({side: 0, direction: 1, speed: 1})){
-            this.player.move({side: Math.PI / 2, direction: 1, speed: 1});
-        }
-        if(keys.right && !keys.left && this.canMove({side: Math.PI / 2, direction: -1, speed: 1})){
-            this.player.move({side: Math.PI / 2, direction: -1, speed: 1});
-        }
+        this.nonVertical(keys, vector);
 
+        this.vertical(keys, events, delta, vector);
+
+        this.player.move(vector);
+    }
+    
+    private vertical(keys: IKeys, events: IEvents, delta: number, vector: THREE.Vector3){
         if(this.canMoveVertical({ value: -1 }) && !events.jumping.value){
-            this.player.verticalMove({ value: -1});
+            const tempVector = this.player.getVerticalMove({ value: -1});
+            vector.sub(tempVector);
         }
         else if(keys.jump && !events.jumping.value){
             events.jumping.value = true;
@@ -51,11 +45,36 @@ export class Collider{
         }
 
         if(events.jumping.value && this.canMoveVertical({ value: 1 })){
-            this.player.verticalMove({ value: 1});
+            const tempVector = this.player.getVerticalMove({ value: 1});
+            vector.sub(tempVector);
         }
         else if(events.jumping.value){
             events.jumping.value = false;
             events.jumping.timer = undefined;
+        }
+    }
+
+    private nonVertical(keys: IKeys, vector: THREE.Vector3){
+        if(keys.forward && keys.run && !keys.backward && this.canMove({side: 0, direction: 1, speed: 3.14})){
+            const tempVector = this.player.getMove({side: 0, direction: 1, speed: 3.14});
+            vector.add(tempVector);
+        }
+        else if(keys.forward && !keys.backward && this.canMove({side: 0, direction: 1, speed: 1})){
+            const tempVector = this.player.getMove({side: 0, direction: 1, speed: 1});
+            vector.add(tempVector);
+        }
+
+        if(keys.backward && !keys.forward && this.canMove({side: 0, direction: -1, speed: 1})){
+            const tempVector = this.player.getMove({side: 0, direction: -1, speed: 1});
+            vector.add(tempVector);
+        }
+        if(keys.left && !keys.right && this.canMove({side: Math.PI / 2, direction: 1, speed: 1})){
+            const tempVector = this.player.getMove({side: Math.PI / 2, direction: 1, speed: 1});
+            vector.add(tempVector);
+        }
+        if(keys.right && !keys.left && this.canMove({side: Math.PI / 2, direction: -1, speed: 1})){
+            const tempVector = this.player.getMove({side: Math.PI / 2, direction: -1, speed: 1});
+            vector.add(tempVector);
         }
     }
 
@@ -94,9 +113,9 @@ export class Collider{
 
             for(const offset of directionOffsets){
                 const direction = new THREE.Vector3(
-                    -Math.sin(this.player.Yaw + options.side + offset),
+                    -Math.sin((this.player.Yaw + options.side + offset) * options.direction),
                     0,
-                    -Math.cos(this.player.Yaw + options.side + offset)
+                    -Math.cos((this.player.Yaw + options.side + offset) * options.direction)
                 ).normalize();
 
                 this.raycaster.set(rayOrigin, direction);

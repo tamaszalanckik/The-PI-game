@@ -38,7 +38,7 @@ export class MultiPlayer {
         this.enemies = new Map<string, Enemy>();
         this.healthBars = new Map<string, HealthBar>();
         this.playerHealthBar = new HealthBar(null);
-        this.socket = io("http://localhost:3210");
+        this.socket = io("http://192.168.0.129:3210");
     }
     
     async create(): Promise<void>{

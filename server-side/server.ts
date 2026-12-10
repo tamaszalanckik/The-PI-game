@@ -4,14 +4,18 @@ import { Server, Socket } from "socket.io";
 import { Service } from "./service";
 import { IData } from "./player";
 
+import dotenv from "dotenv";
+dotenv.config({ quiet: true });
+
 const app = express();
-const port = 3210;
+
+const port = process.env.PORT;
 
 const server = createServer(app);
 const io = new Server(server, {
     cors: {
-        origin: "*"
-    }
+        origin: "*",
+    },
 });
 
 const service = new Service();

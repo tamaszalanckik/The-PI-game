@@ -9,6 +9,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.2.1",
     "socket.io": "^4.8.3",
     "three": "^0.182.0"

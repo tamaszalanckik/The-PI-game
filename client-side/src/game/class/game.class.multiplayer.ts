@@ -7,6 +7,7 @@ import { GameScene } from "./game.class.scene";
 import { Listener } from "./game.class.listener";
 import { HealthBar } from "./game.class.healtbar";
 import { Player } from "./game.class.player";
+import { enviroment } from "../../../environment";
 
 export class MultiPlayer {
     private player: Player;
@@ -38,7 +39,7 @@ export class MultiPlayer {
         this.enemies = new Map<string, Enemy>();
         this.healthBars = new Map<string, HealthBar>();
         this.playerHealthBar = new HealthBar(null);
-        this.socket = io("http://192.168.0.129:3210");
+        this.socket = io(`http://${enviroment.SERVERIP}:${enviroment.SERVERPORT}`);
     }
     
     async create(): Promise<void>{
